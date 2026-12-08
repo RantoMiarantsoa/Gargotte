@@ -82,13 +82,14 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| S'inscrire / se connecter | ✔ | ✔ | ✔ | ✔ |
 
 **Pistes de recherche traitées :**
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
 |---|---|---|
-| … | … | … |
+| Comment stocker un mot de passe en sécurité | Utilisation du session parce que ici c'est une page web dont le front et le back partagent le même domaine,Le serveur garde en serveur la liste des utilisateur connecté,le jeton  pour une API consommée par des applications mobiles, des partenaires ou d'autres services, ou pour une architecture de microservices qui doit vérifier l'identité sans base centrale.| https://www.anasmounchit.com/blog/authentification-jwt-ou-sessions |
+
 
 ---
 
