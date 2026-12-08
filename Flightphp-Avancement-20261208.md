@@ -94,6 +94,8 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 
 | Problème N+1 ? Comment réagir à un identifiant inexistant ? | Le probleme N+1 apparait lorsqu'on fait une requete demandant une liste puis une requete d'element. Pour reagir a un identifiant inexistant, on doit verififer la ressource et renvoyer une erreur 404 sans exposer l'identifiant | GitHub – « N+1 Prevention » (voku/agent-skills) ; Flight PHP – DeepWiki (exemple Flight::halt(404)) ; TYPO3 – « Error Responses » (404 Not Found) |
 
+|Suppression logique ou définitive ? Que devient une donnée liée ?|Lors d'une suppression logique, la ligne est conserve mais elle est marque qu'elle a ete supprimer, une donnee liee peut toujours referencier sans casser la jointure, mais pour une suppression definitive la donnee devient orpheline ou supprimer en cascade |AppMaster – « Suppression logique vs suppression définitive » (cycle de vie des données, deleted_at, risques des cascades) ; TYPO3 – « Table properties (ctrl) » (mécanisme deleted pour le soft delete)|
+
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
