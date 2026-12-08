@@ -92,6 +92,8 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 
 | Authentification et autorisation : quelle difference ? | L'authentification (AuthN) vérifie qui vous êtes (prouver votre identité, par exemple via login/mot de passe). L'autorisation (AuthZ) vérifie ce que vous avez le droit de faire une fois identifié (accéder à une ressource, effectuer une action). L'authentification précède toujours l'autorisation. En PHP/Flight, on authentifie d'abord l'utilisateur, puis on contrôle ses permissions sur chaque route sensible| Microsoft Learn – « Notions de base des autorisations » ; W3C – « Terminology » (AuthN vs AuthZ) |
 
+| Problème N+1 ? Comment réagir à un identifiant inexistant ? | Le probleme N+1 apparait lorsqu'on fait une requete demandant une liste puis une requete d'element. Pour reagir a un identifiant inexistant, on doit verififer la ressource et renvoyer une erreur 404 sans exposer l'identifiant | GitHub – « N+1 Prevention » (voku/agent-skills) ; Flight PHP – DeepWiki (exemple Flight::halt(404)) ; TYPO3 – « Error Responses » (404 Not Found) |
+
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
