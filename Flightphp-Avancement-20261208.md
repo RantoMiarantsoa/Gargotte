@@ -96,6 +96,8 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 
 |Suppression logique ou définitive ? Que devient une donnée liée ?|Lors d'une suppression logique, la ligne est conserve mais elle est marque qu'elle a ete supprimer, une donnee liee peut toujours referencier sans casser la jointure, mais pour une suppression definitive la donnee devient orpheline ou supprimer en cascade |AppMaster – « Suppression logique vs suppression définitive » (cycle de vie des données, deleted_at, risques des cascades) ; TYPO3 – « Table properties (ctrl) » (mécanisme deleted pour le soft delete)|
 
+|Quelles modifications demandent une vérification supplémentaire ?| Les modifications sensibles du profil exigent une verification supplementaire, tel que les chanegements d'email, de mot de passe, OWASP precise qu'une API est vulnerable si elle permet de changer l'email ou le mot de passe |OWASP API Security Top 10 – API2:2023 Broken Authentication ; OWASP Cheat Sheet Series – Authentication (Reauthentication for Sensitive Features)|
+
 ---
 
 ## Étape 5 : Modèle de données et base SQLite
