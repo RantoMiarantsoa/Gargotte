@@ -90,6 +90,7 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 |---|---|---|
 | Comment stocker un mot de passe en sécurité | Utilisation du session parce que ici c'est une page web dont le front et le back partagent le même domaine,Le serveur garde en serveur la liste des utilisateur connecté,le jeton  pour une API consommée par des applications mobiles, des partenaires ou d'autres services, ou pour une architecture de microservices qui doit vérifier l'identité sans base centrale.| https://www.anasmounchit.com/blog/authentification-jwt-ou-sessions |
 
+| Authentification et autorisation : quelle difference ? | L'authentification (AuthN) vérifie qui vous êtes (prouver votre identité, par exemple via login/mot de passe). L'autorisation (AuthZ) vérifie ce que vous avez le droit de faire une fois identifié (accéder à une ressource, effectuer une action). L'authentification précède toujours l'autorisation. En PHP/Flight, on authentifie d'abord l'utilisateur, puis on contrôle ses permissions sur chaque route sensible| Microsoft Learn – « Notions de base des autorisations » ; W3C – « Terminology » (AuthN vs AuthZ) |
 
 ---
 
