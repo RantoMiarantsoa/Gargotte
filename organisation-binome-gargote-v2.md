@@ -7,7 +7,7 @@
 
 | Élément | Valeur |
 |---|---|
-| Membre A | [Nom, prénom] |
+| Membre A |Miarantsoa|
 | Membre B | [Nom, prénom] |
 | Contexte choisi | Gargote de quartier (repas sur place et à emporter) |
 | Date de rendu | [à compléter] |

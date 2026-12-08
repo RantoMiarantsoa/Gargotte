@@ -1,0 +1,12 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello World</title>
+</head>
+<body>
+    <h1>Hello World !</h1>
+    <p>Ma première page avec FlightPHP.</p>
+</body>
+</html>
