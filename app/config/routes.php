@@ -1,6 +1,7 @@
 <?php
 
 use app\controllers\ApiExampleController;
+use app\controllers\ClientsController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
@@ -18,6 +19,9 @@ $router->group('', function(Router $router) use ($app) {
     HomeController::class,
     'index'
 ]);
+
+	$router->get('/clients', [ ClientsController::class, 'index' ]);
+	$router->get('/clients/@id:[0-9]+', [ ClientsController::class, 'show' ]);
 
 	$router->get('/hello-world/@name', function($name) {
 		echo '<h1>Hello world! Oh hey '.$name.'!</h1>';

@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS clients (
+	id_client INTEGER PRIMARY KEY AUTOINCREMENT,
+	nom TEXT NOT NULL,
+	telephone TEXT NOT NULL,
+	date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS commandes (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	id_client INTEGER NOT NULL REFERENCES clients(id_client),
+	mode TEXT NOT NULL,
+	statut TEXT NOT NULL,
+	num_table INTEGER,
+	date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_commandes_id_client ON commandes(id_client);
