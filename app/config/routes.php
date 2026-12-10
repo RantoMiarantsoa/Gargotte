@@ -63,4 +63,12 @@ $router->post('/utilisateurs/inscription', [
     UserController::class,
     'store'
 ]);
+$router->get('/utilisateurs/login', [
+    UserController::class,
+    'login'
+]);
+$router->post('/login', [
+    UserController::class,
+    'storeLogin'
+]);
 }, [SecurityHeadersMiddleware::class]);

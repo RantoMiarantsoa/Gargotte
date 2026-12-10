@@ -89,4 +89,91 @@ class UserController
 
     $this->app->redirect('/utilisateurs/inscription');
 }
+public function login(): void
+{
+    $this->app->render('utilisateurs/login', [
+        'errors' => [],
+        'old' => [
+            'email' => ''
+        ]
+    ]);
+}
+public function storeLogin(): void
+{
+    $data = $this->app->request()->data;
+
+    $email = $data->email ?? '';
+    $motDePasse = $data->mot_de_passe ?? '';
+
+    if (is_string($email)) {
+        $email = trim($email);
+    } else {
+        $email = '';
+    }
+
+    if (!is_string($motDePasse)) {
+        $motDePasse = '';
+    }
+
+    $errors = [];
+
+    // Vérification des champs
+    if ($email === '') {
+        $errors['email'] = "L'adresse email est obligatoire.";
+    }
+
+    if ($motDePasse === '') {
+        $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+    }
+
+    if (!empty($errors)) {
+        $this->app->response()->status(422);
+
+        $this->app->render('utilisateurs/login', [
+            'errors' => $errors,
+            'old' => [
+                'email' => $email
+            ]
+        ]);
+
+        return;
+    }
+
+    // Recherche de l'utilisateur
+    $utilisateur = $this->utilisateurs->getByEmail($email);
+
+    if ($utilisateur === null) {
+        $errors['email'] = 'Email ou mot de passe incorrect.';
+    } elseif (!password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
+        $errors['email'] = 'Email ou mot de passe incorrect.';
+    } elseif ((int) $utilisateur['actif'] !== 1) {
+        $errors['email'] = 'Ce compte est désactivé.';
+    }
+
+    if (!empty($errors)) {
+        $this->app->response()->status(422);
+
+        $this->app->render('utilisateurs/login', [
+            'errors' => $errors,
+            'old' => [
+                'email' => $email
+            ]
+        ]);
+
+        return;
+    }
+
+    // Création de la session
+    session_regenerate_id(true);
+
+    $_SESSION['utilisateur'] = [
+        'id' => $utilisateur['id'],
+        'nom' => $utilisateur['nom'],
+        'email' => $utilisateur['email'],
+        'role' => $utilisateur['role']
+    ];
+
+    // Redirection après connexion
+    $this->app->redirect('/');
+}
 }
