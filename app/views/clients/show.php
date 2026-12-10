@@ -41,8 +41,8 @@ $escape = static fn($value): string => htmlspecialchars((string) $value, ENT_QUO
 							<td><?= (int) $commande['id'] ?></td>
 							<td><?= $escape($commande['mode']) ?></td>
 							<td><?= $escape($commande['statut']) ?></td>
-							<td><?= $commande['num_table'] === null ? '—' : $escape($commande['num_table']) ?></td>
-							<td><?= $escape($commande['date_creation']) ?></td>
+							<td><?= $commande['numero_table'] === null ? '—' : $escape($commande['numero_table']) ?></td>
+							<td><?= $escape($commande['date_commande']) ?></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
