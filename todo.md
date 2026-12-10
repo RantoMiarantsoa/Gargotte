@@ -44,8 +44,8 @@
   - [ ] Protéger les pages selon le rôle et contrôler les droits sur **chaque route** côté serveur.
   - [ ] Réaliser et documenter un test de sécurité (ex. modification d'ID dans l'URL ou accès non autorisé) et noter le résultat.
 - [ ] **Entité Clients (CRUD)**
-  - [ ] Liste des clients avec pagination côté serveur et gestion de l'état « liste vide ».
-  - [ ] Fiche détail d'un client (avec données liées) et page `404` si l'identifiant est inexistant.
+  - [x] Liste des clients avec pagination côté serveur et gestion de l'état « liste vide ».
+  - [x] Fiche détail d'un client (avec données liées) et page `404` si l'identifiant est inexistant.
   - [ ] Formulaire de création avec validation côté serveur, modification et suppression avec confirmation.
 - [ ] **Jalon Fin de Séance / Niveau 1**
   - [ ] Dépôt Git propre avec historique lisible, `README` à jour (installation et lancement), base créée par script, liste clients affichée depuis la base.
