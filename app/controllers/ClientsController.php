@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
-use app\models\ClientRepository;
+use app\repository\ClientRepository;
 use flight\Engine;
 
 class ClientsController

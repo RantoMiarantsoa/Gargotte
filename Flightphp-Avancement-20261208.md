@@ -114,15 +114,13 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 - [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
 - [x] Fichier `schema.sql` écrit
 - [x] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Base SQLite créée à partir des scripts
+- [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
-
-- Chaque table possède une clé primaire `id` auto-incrémentée. Les clés étrangères relient les commandes aux clients et aux utilisateurs, les plats aux catégories, et les lignes de commande aux commandes et aux plats.
 - `utilisateur` stocke les rôles `utilisateur`, `gestionnaire` et `administrateur` (contrôlés par `CHECK`), un e-mail unique et le mot de passe sous forme de hash. Le visiteur n’est pas enregistré : il correspond à une personne non connectée.
-- `client`, `plat` et `commande` utilisent `supprime_le` pour une suppression logique, afin de conserver l’historique. Le téléphone du client est facultatif. Les catégories ont un libellé unique ; le prix des plats est un entier en Ariary, positif ou nul, et leur disponibilité est contrôlée.
-- Une commande référence obligatoirement un client et l’utilisateur qui l’a saisie. Son mode et son statut sont limités à des valeurs autorisées ; une commande sur place doit avoir un numéro de table, contrairement à une commande à emporter.
+- `client`, `plat` et `commande` utilisent `supprime_le` pour une suppression logique, afin de conserver l’historique. Les catégories ont un libellé unique ; le prix des plats est un entier en Ariary, positif ou nul, et leur disponibilité est contrôlée.
+- Une commande référence obligatoirement un client . Son mode et son statut sont limités à des valeurs autorisées ; une commande sur place doit avoir un numéro de table, contrairement à une commande à emporter.
 - Chaque ligne de commande impose une quantité strictement positive et un prix unitaire positif ou nul. Ce prix est copié depuis le plat à la création pour préserver le montant historique ; le total est calculé par la vue `v_commande_total` plutôt que stocké.
 - La suppression définitive d’une commande supprime ses lignes en cascade. Les autres liens ne sont pas supprimés en cascade ; la suppression logique préserve donc les données liées
 

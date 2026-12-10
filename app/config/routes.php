@@ -6,6 +6,8 @@ use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
 use app\controllers\HomeController;
+use app\controllers\UserController;
+
 
 /**
  * @var Router $router
@@ -51,5 +53,14 @@ $router->post('/clients/@id:[0-9]+/modifier', [
 $router->post('/clients/@id:[0-9]+/supprimer', [
     ClientsController::class,
     'delete'
+]);
+$router->get('/utilisateurs/inscription', [
+    UserController::class,
+    'inscription'
+]);
+
+$router->post('/utilisateurs/inscription', [
+    UserController::class,
+    'store'
 ]);
 }, [SecurityHeadersMiddleware::class]);
