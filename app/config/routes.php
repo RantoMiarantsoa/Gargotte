@@ -7,30 +7,26 @@ use flight\Engine;
 use flight\net\Router;
 use app\controllers\HomeController;
 
-/** 
- * @var Router $router 
+/**
+ * @var Router $router
  * @var Engine $app
  */
 
-// This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$router->get('/', [
-    HomeController::class,
-    'index'
-]);
+    $router->get('/', [
+        HomeController::class,
+        'index'
+    ]);
 
-	$router->get('/clients', [ ClientsController::class, 'index' ]);
-	$router->get('/clients/@id:[0-9]+', [ ClientsController::class, 'show' ]);
+    $router->get('/clients', [
+        ClientsController::class,
+        'index'
+    ]);
 
-	$router->get('/hello-world/@name', function($name) {
-		echo '<h1>Hello world! Oh hey '.$name.'!</h1>';
-	});
+    $router->get('/clients/@id:[0-9]+', [
+        ClientsController::class,
+        'show'
+    ]);
 
-	$router->group('/api', function() use ($router) {
-		$router->get('/users', [ ApiExampleController::class, 'getUsers' ]);
-		$router->get('/users/@id:[0-9]', [ ApiExampleController::class, 'getUser' ]);
-		$router->post('/users/@id:[0-9]', [ ApiExampleController::class, 'updateUser' ]);
-	});
-	
-}, [ SecurityHeadersMiddleware::class ]);
+}, [SecurityHeadersMiddleware::class]);

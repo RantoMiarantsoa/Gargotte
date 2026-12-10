@@ -83,6 +83,7 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
 // $dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
 
 // SQLite Example:
+
 // $dsn = 'sqlite:' . $config['database']['file_path'];
 
 // Register Flight::db() service
