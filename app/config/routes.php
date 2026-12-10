@@ -4,7 +4,9 @@ use app\controllers\ApiExampleController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
-use app\controllers\HomeController;
+use app\controllers\PlatController;
+use app\controllers\ClientController;
+
 
 /** 
  * @var Router $router 
@@ -14,19 +16,19 @@ use app\controllers\HomeController;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$router->get('/', [
-    HomeController::class,
-    'index'
+	$router->get('/plats', [PlatController::class,'index']);
+	$router->get('/clients/create', [ClientController::class,'create']);
+	$router->get('/clients', [ClientController::class,'index']);
+
+	$router->post('/clients', [ClientController::class,'store']);
+	$router->get('/clients/@id/modifier', [
+    ClientController::class, 'edit'
 ]);
 
-	$router->get('/hello-world/@name', function($name) {
-		echo '<h1>Hello world! Oh hey '.$name.'!</h1>';
-	});
+$router->post('/clients/@id/modifier', [
+    ClientController::class, 'update'
+]);
 
-	$router->group('/api', function() use ($router) {
-		$router->get('/users', [ ApiExampleController::class, 'getUsers' ]);
-		$router->get('/users/@id:[0-9]', [ ApiExampleController::class, 'getUser' ]);
-		$router->post('/users/@id:[0-9]', [ ApiExampleController::class, 'updateUser' ]);
-	});
+
 	
 }, [ SecurityHeadersMiddleware::class ]);

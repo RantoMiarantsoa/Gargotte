@@ -45,13 +45,16 @@ Rôles du sujet : **Visiteur** (non connecté), **Utilisateur** (employé qui sa
 > Ci-dessous une **proposition de départ**. Le sujet demande de la décider et de la justifier : à discuter et à corriger ensemble.
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
-|---|---|---|---|---|
+|---|:---:|:---:|:---:|:---:|
 | S'inscrire / se connecter | ✔ | ✔ | ✔ | ✔ |
-| Voir la liste des clients et des plats | ✖ | ✔ | ✔ | ✔ |
-| Créer / modifier un client | ✖ | ✔ | ✔ | ✔ |
+| Voir les plats disponibles | ✔ | ✔ | ✔ | ✔ |
+| Voir la liste des clients | ✖ | ✖ | ✔ | ✔ |
+| Créer / modifier son propre client | ✖ | ✔ | ✔ | ✔ |
 | Supprimer un client | ✖ | ✖ | ✔ | ✔ |
-| Créer une commande, changer son statut | ✖ | ✔ | ✔ | ✔ |
-| Annuler une commande | ✖ | ✖ | ✔ | ✔ |
+| Créer une commande | ✖ | ✔ | ✔ | ✔ |
+| Changer le statut d'une commande | ✖ | ✖ | ✔ | ✔ |
+| Annuler sa propre commande | ✖ | ✔ | ✔ | ✔ |
+| Annuler une commande d'un client | ✖ | ✖ | ✔ | ✔ |
 | Créer / modifier / désactiver un plat | ✖ | ✖ | ✔ | ✔ |
 | Voir le tableau de bord | ✖ | ✖ | ✔ | ✔ |
 | Gérer les comptes et les rôles | ✖ | ✖ | ✖ | ✔ |

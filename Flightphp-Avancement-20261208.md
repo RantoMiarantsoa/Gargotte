@@ -25,10 +25,10 @@
 |---|---|---|---|
 | 1 | Organisation du binôme | Terminé |08/12/2026|
 | 2 | Environnement installé | Terminé|08/12/2026 |
-| 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | En cours | … |
-| 5 | Modèle de données et base SQLite | À faire | … |
-| 6 | Première entité de bout en bout (clients) | À faire | … |
+| 3 | Premier « Hello » avec Flight | Terminé | 08/12/2026  |
+| 4 | Cahier des charges lu et note de recherche commencée | Terminé| 08/12/2026  |
+| 5 | Modèle de données et base SQLite | Terminé |10/12/2026|
+| 6 | Première entité de bout en bout (clients) | En cours | … |
 | 7 | Authentification et rôles | À faire | … |
 | 8 | Maquettes et retours visuels | À faire | … |
 | 9 | Jalon de fin de séance | À faire | … |
@@ -75,8 +75,8 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 ## Étape 4 : Cahier des charges et note de recherche
 
 - [x] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [x] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
@@ -110,31 +110,36 @@ Le navigateur envoie une requête,le route recoit la requête et il verifie les 
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
+- [x] Attributs, types, clés et contraintes définis pour chaque entité
 - [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
+- [x] Fichier `schema.sql` écrit
+- [x] Fichier `seed.sql` avec des données de démonstration
 - [ ] Base SQLite créée à partir des scripts
 - [ ] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
-…
+- Chaque table possède une clé primaire `id` auto-incrémentée. Les clés étrangères relient les commandes aux clients et aux utilisateurs, les plats aux catégories, et les lignes de commande aux commandes et aux plats.
+- `utilisateur` stocke les rôles `utilisateur`, `gestionnaire` et `administrateur` (contrôlés par `CHECK`), un e-mail unique et le mot de passe sous forme de hash. Le visiteur n’est pas enregistré : il correspond à une personne non connectée.
+- `client`, `plat` et `commande` utilisent `supprime_le` pour une suppression logique, afin de conserver l’historique. Le téléphone du client est facultatif. Les catégories ont un libellé unique ; le prix des plats est un entier en Ariary, positif ou nul, et leur disponibilité est contrôlée.
+- Une commande référence obligatoirement un client et l’utilisateur qui l’a saisie. Son mode et son statut sont limités à des valeurs autorisées ; une commande sur place doit avoir un numéro de table, contrairement à une commande à emporter.
+- Chaque ligne de commande impose une quantité strictement positive et un prix unitaire positif ou nul. Ce prix est copié depuis le plat à la création pour préserver le montant historique ; le total est calculé par la vue `v_commande_total` plutôt que stocké.
+- La suppression définitive d’une commande supprime ses lignes en cascade. Les autres liens ne sont pas supprimés en cascade ; la suppression logique préserve donc les données liées
 
 **Difficultés rencontrées :** …
-
+Pour le choix de la suppression definitive et logique sur certains entite , la gestion des prix, le choix des rôles attribuer pour le visiteur et utilisateur
 ---
 
 ## Étape 6 : Première entité de bout en bout (clients)
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
+| Liste | [] | |  |
 | Pagination | [ ] | … | … |
 | Détail | [ ] | … | … |
 | Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
+| Formulaire de création avec validation côté serveur | [X] | 10/12/2026 |3930|
+| Modification | [x] | 10/12/2026 | 3930 |
 | Suppression avec confirmation | [ ] | … | … |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
@@ -187,7 +192,8 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 10/12/2026 |30mn| Liste  | … | … |
+
 
 ---
 
@@ -195,7 +201,7 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
+| Membre 1 | Repartition des tâches,intialisation du projet |
 | Membre 2 | … |
 
 ---
