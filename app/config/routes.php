@@ -28,5 +28,28 @@ $router->group('', function(Router $router) use ($app) {
         ClientsController::class,
         'show'
     ]);
+// Afficher le formulaire de création
+$router->get('/clients/creer', [
+    ClientsController::class,
+    'create'
+]);
 
+// Traiter la création
+$router->post('/clients', [
+    ClientsController::class,
+    'store'
+]);
+$router->get('/clients/@id:[0-9]+/modifier', [
+    ClientsController::class,
+    'edit'
+]);
+
+$router->post('/clients/@id:[0-9]+/modifier', [
+    ClientsController::class,
+    'update'
+]);
+$router->post('/clients/@id:[0-9]+/supprimer', [
+    ClientsController::class,
+    'delete'
+]);
 }, [SecurityHeadersMiddleware::class]);

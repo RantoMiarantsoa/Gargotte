@@ -140,10 +140,14 @@ Pour le choix de la suppression definitive et logique sur certains entite , la g
 | Page 404 pour un identifiant inexistant | [ ] | … | … |
 | Formulaire de création avec validation côté serveur | [X] | 10/12/2026 |3930|
 | Modification | [x] | 10/12/2026 | 3930 |
-| Suppression avec confirmation | [ ] | … | … |
+| Suppression avec confirmation | [x] | 10/12/2026 | 3930 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
-
+   - Repository : gère les interactions avec la base de données
+- Controller : reçoit les requêtes, récupère les données, effectue les validations et appelle les méthodes du Repository.
+- View : affiche les informations à l'utilisateur 
+- Validation coté serveur car on peut modifier les données du front
+- Exception PDO et requete HTTP pour mieux donner une reponse claire.
 …
 
 ---

@@ -90,47 +90,45 @@ class ClientRepository
             'commandes' => $statement->fetchAll(),
         ];
     }
+ public function getIdByTelephone(string $telephone): ?int
+    {
+        $sql = '
+            SELECT id_client
+            FROM clients
+            WHERE telephone = :telephone
+            AND supprime_le IS NULL
+        ';
+
+        $stmt = $this->connection->prepare($sql);
+        $stmt->execute([
+            ':telephone' => $telephone
+        ]);
+
+        $id = $stmt->fetchColumn();
+
+        return $id === false ? null : (int) $id;
+    }
 
     /**
-     * Créer un client et retourner son ID.
+     * Créer un client.
+     * Retourne l'ID du client créé.
      */
-    public function create(string $nom, ?string $telephone): int
+    public function create(string $nom, string $telephone): int
     {
         $sql = '
             INSERT INTO clients (nom, telephone)
             VALUES (:nom, :telephone)
         ';
 
-        $statement = $this->connection->prepare($sql);
+        $stmt = $this->connection->prepare($sql);
 
-        $statement->execute([
-            'nom' => $nom,
-            'telephone' => $telephone,
+        $stmt->execute([
+            ':nom' => $nom,
+            ':telephone' => $telephone
         ]);
 
         return (int) $this->connection->lastInsertId();
     }
-
-    /**
-     * Récupérer un client par son ID.
-     */
-    public function getById(int $id): ?array
-    {
-        $sql = '
-            SELECT id_client, nom, telephone, date_creation
-            FROM clients
-            WHERE id_client = :id
-            AND supprime_le IS NULL
-        ';
-
-        $statement = $this->connection->prepare($sql);
-        $statement->execute(['id' => $id]);
-
-        $client = $statement->fetch();
-
-        return $client === false ? null : $client;
-    }
-
     /**
      * Modifier un client.
      */
@@ -154,5 +152,44 @@ class ClientRepository
             'nom' => $nom,
             'telephone' => $telephone,
         ]);
-    }
+    }/**
+ * Récupérer un client par son identifiant.
+ */
+public function getById(int $id): ?array
+{
+    $sql = '
+        SELECT id_client, nom, telephone, date_creation
+        FROM clients
+        WHERE id_client = :id
+        AND supprime_le IS NULL
+    ';
+
+    $statement = $this->connection->prepare($sql);
+
+    $statement->execute([
+        ':id' => $id
+    ]);
+
+    $client = $statement->fetch();
+
+    return $client === false ? null : $client;
+}
+/**
+ * Supprimer un client (suppression logique).
+ */
+public function delete(int $id): bool
+{
+    $sql = '
+        UPDATE clients
+        SET supprime_le = CURRENT_TIMESTAMP
+        WHERE id_client = :id
+        AND supprime_le IS NULL
+    ';
+
+    $statement = $this->connection->prepare($sql);
+
+    return $statement->execute([
+        ':id' => $id
+    ]);
+}
 }
