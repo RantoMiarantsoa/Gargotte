@@ -37,9 +37,7 @@ class UtilisateurRepository
         return (int) $this->connection->lastInsertId();
     }
 
-    /**
-     * Rechercher un utilisateur par son email.
-     */
+  
     public function getByEmail(string $email): ?array
     {
         $sql = '

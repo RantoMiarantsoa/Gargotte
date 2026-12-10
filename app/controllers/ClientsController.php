@@ -22,9 +22,7 @@ class ClientsController
         $this->clients = new ClientRepository($pdo);
     }
 
-    /**
-     * Afficher la liste des clients.
-     */
+ 
     public function index(): void
     {
         $pageInput = $this->app->request()->query['page'] ?? 1;
@@ -42,9 +40,8 @@ class ClientsController
         $this->app->render('clients/index', $data);
     }
 
-    /**
-     * Afficher les détails d'un client.
-     */
+  
+	
     public function show(string $id): void
     {
         $clientData = $this->clients->findWithCommandes((int) $id);
@@ -68,9 +65,7 @@ class ClientsController
         ]);
     }
 
-    /**
-     * Traiter la création d'un client.
-     */
+   
     public function store(): void
     {
         $data = $this->app->request()->data;
@@ -101,7 +96,7 @@ class ClientsController
             }
         }
 
-        // Retourner au formulaire si erreurs
+        
         if (!empty($errors)) {
             $this->app->response()->status(422);
 
@@ -116,12 +111,12 @@ class ClientsController
             return;
         }
 
-        // Enregistrer le client
         $id = $this->clients->create($nom, $telephone);
 
-        // Rediriger vers la liste
+     
         $this->app->redirect('/clients');
     }
+
 	public function edit(string $id): void
 {
     $client = $this->clients->getById((int) $id);
