@@ -20,9 +20,7 @@ class UserController
         $this->utilisateurs = new UtilisateurRepository($pdo);
     }
 
-    /**
-     * Afficher le formulaire d'inscription.
-     */
+    
     public function inscription(): void
     {
         $this->app->render('utilisateurs/create', [
@@ -117,7 +115,7 @@ public function storeLogin(): void
 
     $errors = [];
 
-    // Vérification des champs
+    
     if ($email === '') {
         $errors['email'] = "L'adresse email est obligatoire.";
     }
@@ -139,7 +137,7 @@ public function storeLogin(): void
         return;
     }
 
-    // Recherche de l'utilisateur
+   
     $utilisateur = $this->utilisateurs->getByEmail($email);
 
     if ($utilisateur === null) {
@@ -175,5 +173,13 @@ public function storeLogin(): void
 
     // Redirection après connexion
     $this->app->redirect('/');
+}
+public function logout(): void
+{
+    $_SESSION = [];
+
+    session_destroy();
+
+    $this->app->redirect('/utilisateurs/login');
 }
 }

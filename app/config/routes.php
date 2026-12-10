@@ -7,6 +7,7 @@ use flight\Engine;
 use flight\net\Router;
 use app\controllers\HomeController;
 use app\controllers\UserController;
+use app\controllers\PlatController;
 
 
 /**
@@ -30,13 +31,12 @@ $router->group('', function(Router $router) use ($app) {
         ClientsController::class,
         'show'
     ]);
-// Afficher le formulaire de création
+
 $router->get('/clients/creer', [
     ClientsController::class,
     'create'
 ]);
 
-// Traiter la création
 $router->post('/clients', [
     ClientsController::class,
     'store'
@@ -70,5 +70,17 @@ $router->get('/utilisateurs/login', [
 $router->post('/login', [
     UserController::class,
     'storeLogin'
+]);
+$router->post('/logout', [
+    UserController::class,
+    'logout'
+]);
+$router->get('/plats', [
+    PlatController::class,
+    'getAll'
+]);
+$router->get('/plats/@id:[0-9]+', [
+    PlatController::class,
+    'show'
 ]);
 }, [SecurityHeadersMiddleware::class]);
