@@ -4,6 +4,11 @@ CREATE VIEW vue_detail_commande AS
 SELECT
     co.id,
     co.date_commande,
+    co.statut,
+    co.id_utilisateur,
+    co.numero_table,
+    co.mode,
+    co.note,
     cl.id_client,
     cl.nom AS nom_client,
     cl.telephone,
@@ -19,4 +24,3 @@ LEFT JOIN commandes_ligne AS lc
 LEFT JOIN plat AS p
     ON lc.id_plat = p.id;
 
-ALTER TABLE commandes DROP COLUMN date_creation;
