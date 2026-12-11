@@ -37,7 +37,7 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Produits et catégories | En cours| … |
-| 2 | Commandes et lignes de commande | À faire | … |
+| 2 | Commandes et lignes de commande | En cours | … |
 | 3 | Tri, recherche et filtres | À faire | … |
 | 4 | Formulaires complets | À faire | … |
 | 5 | Suppression logique et suppression définitive | À faire | … |
@@ -60,6 +60,8 @@
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
+Clés étrangères : la table plat possède une clé étrangère id_categorie qui référence la table categorie.,Contrainte sur le prix : le prix d'un plat doit être positif ou nul afin d'éviter les valeurs négatives.
+Contrainte sur le stock : la quantité disponible doit être positive ou nulle. Elle ne peut pas être négative.
 
 …
 
@@ -74,7 +76,7 @@
 | Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
 | Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
-| Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
+| Liste et détail d'une commande avec le client et les lignes | [x] | 11/12/2026 | 3930 |
 | Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
 | Annulation d'une commande par le gestionnaire | [ ] | … | … |
 
@@ -122,9 +124,9 @@
 
 ## Étape 5 : Suppression logique et suppression définitive
 
-- [ ] Champ `deleted_at` présent sur les entités concernées
-- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
+- [x] Champ `deleted_at` présent sur les entités concernées
+- [x] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [x] Les listes et les recherches ignorent les lignes supprimées
 - [ ] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
