@@ -8,6 +8,8 @@ use flight\net\Router;
 use app\controllers\HomeController;
 use app\controllers\UserController;
 use app\controllers\PlatController;
+use app\controllers\CommandeController;
+
 
 
 /**
@@ -81,6 +83,16 @@ $router->get('/plats', [
 ]);
 $router->get('/plats/@id:[0-9]+', [
     PlatController::class,
+    'show'
+]);
+
+$router->get('/commandes', [
+    CommandeController::class,
+    'index'
+]);
+
+$router->get('/commandes/@id:[0-9]+', [
+    CommandeController::class,
     'show'
 ]);
 }, [SecurityHeadersMiddleware::class]);

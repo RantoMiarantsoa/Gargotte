@@ -52,7 +52,7 @@ ETU003930
 
 - [x] PHP installé (version : …)
 - [x] Composer installé (version : …)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
+- [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
 - [x] Environnement identique ou comparable chez les deux membres
 
 **Difficultés rencontrées et solutions trouvées :** …
@@ -158,9 +158,9 @@ Pour le choix de la suppression definitive et logique sur certains entite , la g
 |---|---|---|---|
 | Inscription | [x] | 10/12/2026 | 3930 |
 | Connexion avec mot de passe haché |  [x] | 10/12/2026 | 3930 |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Déconnexion | [x] | 10/12/2026 | 3930 |
+| Protection des pages selon le rôle | [x] | 11/12/2026 | 4108 |
+| Contrôle des droits sur chaque route | [x] | 11/12/2026 | 4108 |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
@@ -214,7 +214,7 @@ Une ligne par séance de travail.
 
 **Points réussis :**Choix entite ,les recherche sur les pistes,
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** … Connexion PDO,
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
 
