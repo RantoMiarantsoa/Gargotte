@@ -56,4 +56,18 @@ class UtilisateurRepository
 
         return $utilisateur === false ? null : $utilisateur;
     }
+
+    /**
+     * Retourne les informations nécessaires aux contrôles d'accès.
+     */
+    public function getAccessById(int $id): ?array
+    {
+        $statement = $this->connection->prepare(
+            'SELECT id, role, actif FROM utilisateur WHERE id = :id'
+        );
+        $statement->execute([':id' => $id]);
+        $utilisateur = $statement->fetch();
+
+        return $utilisateur === false ? null : $utilisateur;
+    }
 }

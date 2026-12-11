@@ -27,7 +27,7 @@ Le suivi du niveau 2 utilise des noms et des règles qui ne correspondent pas ex
 | # | Tâche | Qui | Relit | Fait |
 |---|---|---|---|---|
 | P1 | Inscription, connexion, déconnexion (mot de passe haché) | A | B | x |
-| P2 | Rôles et protection des routes (test avec chaque rôle) | B | A | ☐ |
+| P2 | Rôles et protection des routes (test avec chaque rôle) | B | A | x |
 | P3 | Clients : liste, détail, création, modification, suppression avec confirmation | A | B | x |
 | P4 | La base se recrée à partir de `schema.sql` et `seed.sql` (tester sur une machine vierge) | B | A | x |
 | P5 | `README` : un camarade lance le projet en suivant seulement le texte | A | B | ☐ |

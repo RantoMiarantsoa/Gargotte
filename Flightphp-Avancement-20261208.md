@@ -10,8 +10,8 @@
 |---|---|
 | Membre 1 (user git) | Arinaivo Andriatsihafa Ranto Miarantsoa |
 | ETU 1 (numéro étudiant du membre 1) | 3930 |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
+| Membre 2 (user git) | AndrianinaAnthony |
+| ETU 2 (numéro étudiant du membre 2) | 4108 |
 | Contexte choisi (gargote, papeterie, autre) | gargote|
 | Nom du projet |Gargotte Tiana|
 | Adresse du dépôt Git | https://github.com/RantoMiarantsoa/Gargotte.git |
