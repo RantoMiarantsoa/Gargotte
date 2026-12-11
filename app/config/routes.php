@@ -48,7 +48,13 @@ $router->get('/plats', [PlatController::class, 'getAll']);
 
 	$router->get('/commandes/@id:[0-9]+', [CommandeController::class,'show']);
 	$router->get('/commandes', [CommandeController::class,'index']);
-    
+    $router->get('/commandes/en-attente', [CommandeController::class, 'enAttente']);
+	$router->post('/commandes/@id/prendre', [CommandeController::class, 'prendre']);
+	$router->get('/commandes/mes-commandes', [CommandeController::class,'getByUtilisateur']);
+
+$router->get('/commandes/@id/modifier', [CommandeController::class,'modifier']);
+
+$router->post('/commandes/@id/modifier', [CommandeController::class,'update']);
         $router->post('/logout', [UserController::class, 'logout']);
     }, [AuthenticatedMiddleware::class]);
 }, [SecurityHeadersMiddleware::class]);

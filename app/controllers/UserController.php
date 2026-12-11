@@ -161,7 +161,6 @@ public function storeLogin(): void
         return;
     }
 
-    // Création de la session
     session_regenerate_id(true);
 
     $_SESSION['utilisateur'] = [
@@ -170,8 +169,6 @@ public function storeLogin(): void
         'email' => $utilisateur['email'],
         'role' => $utilisateur['role']
     ];
-
-    // Redirection après connexion
     $this->app->redirect('/');
 }
 public function logout(): void

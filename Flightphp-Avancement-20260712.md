@@ -28,10 +28,10 @@
 | 3 | Premier « Hello » avec Flight | Terminé | 08/12/2026  |
 | 4 | Cahier des charges lu et note de recherche commencée | Terminé| 08/12/2026  |
 | 5 | Modèle de données et base SQLite | Terminé |10/12/2026|
-| 6 | Première entité de bout en bout (clients) | En cours | … |
-| 7 | Authentification et rôles | À faire | … |
+| 6 | Première entité de bout en bout (clients) | Termine| 10/12/2026 |
+| 7 | Authentification et rôles | Termine | 11/12/2026 |
 | 8 | Maquettes et retours visuels | À faire | … |
-| 9 | Jalon de fin de séance | À faire | … |
+| 9 | Jalon de fin de séance | En cours| … |
 
 ---
 
@@ -217,5 +217,5 @@ Une ligne par séance de travail.
 **Difficultés principales du projet :** … Connexion PDO,
 
 **Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
-
+route prends les requêtes,le controller fait le traitement des requete et les données envoyées et repository fait l'acces à la base
 **Points à reprendre avec l'enseignant :** …
