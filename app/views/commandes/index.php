@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -60,6 +60,19 @@
             background: #0f3c2b;
         }
 
+        .btn-annuler {
+            padding: 8px 13px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-annuler:hover {
+            background: #922b21;
+        }
+
         .vide {
             text-align: center;
             color: #777;
@@ -80,6 +93,13 @@
                     <th>Téléphone</th>
                     <th>Date</th>
                     <th>Détail</th>
+
+                    <?php if (
+                        isset($_SESSION['utilisateur']['role']) &&
+                        $_SESSION['utilisateur']['role'] === 'gestionnaire'
+                    ): ?>
+                        <th>Action</th>
+                    <?php endif; ?>
                 </tr>
             </thead>
 
@@ -87,13 +107,19 @@
                 <?php if (empty($commandes)): ?>
 
                     <tr>
-                        <td colspan="5" class="vide">
+                        <td colspan="<?= 
+                            isset($_SESSION['utilisateur']['role']) &&
+                            $_SESSION['utilisateur']['role'] === 'gestionnaire'
+                                ? 6 : 5
+                        ?>" class="vide">
                             Aucune commande enregistrée.
                         </td>
                     </tr>
 
                 <?php else: ?>
-
+<pre>
+<?php var_dump($commandes); ?>
+</pre>
                     <?php foreach ($commandes as $commande): ?>
                         <tr>
                             <td>
@@ -113,10 +139,40 @@
                             </td>
 
                             <td>
-                                 <a href="/commandes/<?= (int) $commande['id'] ?>">
-                        Voir le détail
-                    </a>
+                                <a
+                                    href="/commandes/<?= (int) $commande['id'] ?>"
+                                    class="btn-detail"
+                                >
+                                    Voir le détail
+                                </a>
                             </td>
+
+                            <?php if (
+                                isset($_SESSION['utilisateur']['role']) &&
+                                $_SESSION['utilisateur']['role'] === 'gestionnaire'
+                            ): ?>
+                                <td>
+                                    <?php if (
+                                        $commande['statut'] === 'en_attente' ||
+                                        $commande['statut'] === 'en_preparation'
+                                    ): ?>
+
+                                        <form
+                                            action="/commandes/<?= (int) $commande['id'] ?>/annuler"
+                                            method="POST"
+                                            onsubmit="return confirm('Voulez-vous vraiment annuler cette commande ?');"
+                                        >
+                                            <button type="submit" class="btn-annuler">
+                                                Annuler
+                                            </button>
+                                        </form>
+
+                                    <?php else: ?>
+                                        -
+                                    <?php endif; ?>
+                                </td>
+                            <?php endif; ?>
+
                         </tr>
                     <?php endforeach; ?>
 

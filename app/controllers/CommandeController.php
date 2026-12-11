@@ -189,4 +189,28 @@ public function update(int $id_commande): void
 
     $this->app->redirect('/commandes/mes-commandes');
 }
+
+public function annuler(int $id_commande): void
+{
+    if (!isset($_SESSION['utilisateur']['id'])) {
+        $this->app->redirect('/login');
+        return;
+    }
+
+    if (($_SESSION['utilisateur']['role'] ?? '') !== 'gestionnaire') {
+        $_SESSION['error'] = "Accès refusé.";
+        $this->app->redirect('/');
+        return;
+    }
+
+    $id = $this->commandeRepository->annulerCommande($id_commande);
+
+    if ($id !== null) {
+        $_SESSION['success'] = "Commande annulée avec succès.";
+    } else {
+        $_SESSION['error'] = "Impossible d'annuler cette commande.";
+    }
+
+    $this->app->redirect('/commandes');
+}
 }

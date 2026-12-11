@@ -44,6 +44,7 @@ $router->get('/plats', [PlatController::class, 'getAll']);
 
         $router->group('', function(Router $router) {
             $router->post('/clients/@id:[0-9]+/supprimer', [ClientsController::class, 'delete']);
+			$router->post('/commandes/@id/annuler', [CommandeController::class,'annuler']);
         }, [ManagerOrAdminMiddleware::class]);
 
 	$router->get('/commandes/@id:[0-9]+', [CommandeController::class,'show']);

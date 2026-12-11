@@ -18,7 +18,8 @@ class CommandeRepository{
             co.date_commande,
             cl.id_client,
             cl.nom AS nom_client,
-            cl.telephone
+            cl.telephone,
+            co.statut
         FROM commandes AS co
         JOIN clients AS cl ON co.id_client = cl.id_client
         ORDER BY co.date_commande DESC
@@ -211,5 +212,23 @@ public function getCommandeById(int $id_commande, int $id_utilisateur): ?array
     }
 
     return $commande;
+}
+public function annulerCommande(int $id_commande): ?int
+{
+    $sql = "
+        UPDATE commandes
+        SET statut = 'annulee'
+        WHERE id = :id_commande
+          AND statut IN ('en_attente', 'en_preparation')
+          AND supprime_le IS NULL
+    ";
+
+    $stmt = $this->connection->prepare($sql);
+
+    $stmt->execute([
+        'id_commande' => $id_commande
+    ]);
+
+    return $stmt->rowCount() === 1 ? $id_commande : null;
 }
 }
