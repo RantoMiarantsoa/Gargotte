@@ -57,10 +57,10 @@ Le suivi du niveau 2 utilise des noms et des règles qui ne correspondent pas ex
 
 | # | Tâche | Qui | Relit | Fait |
 |---|---|---|---|---|
-| 2.1 | Tables `Order` et `OrderLine` (déjà conçues : à adapter aux noms décidés) | B | A | ☐ |
-| 2.2 | Création d'une commande avec plusieurs lignes (dans **une transaction** : tout ou rien) | B | A | ☐ |
-| 2.3 | `unit_price` copié depuis le produit au moment de l'ajout de la ligne | B | A | ☐ |
-| 2.4 | Total recalculé à chaque ajout, modification ou suppression de ligne | B | A | ☐ |
+| 2.1 | Tables `Order` et `OrderLine` (déjà conçues : à adapter aux noms décidés) | B | A | [x] |
+| 2.2 | Création d'une commande avec plusieurs lignes (dans **une transaction** : tout ou rien) | B | A | [x] |
+| 2.3 | `unit_price` copié depuis le produit au moment de l'ajout de la ligne | B | A | [x] |
+| 2.4 | Total recalculé à chaque ajout, modification ou suppression de ligne | B | A | [x] |
 | 2.5 | Statuts et changements autorisés (règles de transition dans le code) | B | A | ☐ |
 | 2.6 | Liste des commandes et détail (client + lignes, sans requête par ligne : éviter le N+1) | A | B | ☐ |
 | 2.7 | Un utilisateur ne modifie que **ses** commandes (vérifier `id_utilisateur` côté serveur) | A | B | ☐ |

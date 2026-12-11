@@ -83,6 +83,7 @@
 <body>
 
     <h1>Liste des commandes</h1>
+    <p><a href="/commandes/creer">Créer une commande</a></p>
 
     <div class="table-container">
         <table>

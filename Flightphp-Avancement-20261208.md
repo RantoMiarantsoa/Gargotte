@@ -71,10 +71,10 @@ Contrainte sur le stock : la quantité disponible doit être positive ou nulle. 
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
-| Création d'une commande avec plusieurs lignes | [ ] | … | … |
-| Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
-| Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [x] | 11/12/2026 | 3930 |
+| Création d'une commande avec plusieurs lignes | [x] | 11/12/2026 | 3930 & 4108 |
+| Prix unitaire copié dans la ligne (`unit_price`) | [x] | 11/12/2026 | 4108 |
+| Total de la commande recalculé à chaque modification des lignes | [x] | 11/12/2026 | 4108 & 3930 |
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
 | Liste et détail d'une commande avec le client et les lignes | [x] | 11/12/2026 | 3930 |
 | Un utilisateur ne modifie que ses propres commandes | [x] |11/12/2026 | 3930|

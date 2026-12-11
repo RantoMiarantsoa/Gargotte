@@ -9,7 +9,7 @@ PRAGMA foreign_keys = ON;
 
 DROP VIEW IF EXISTS v_commandes_total;
 DROP TABLE IF EXISTS journal_action;
-DROP TABLE IF EXISTS commande_ligne;
+DROP TABLE IF EXISTS commandes_ligne;
 DROP TABLE IF EXISTS commandes;
 DROP TABLE IF EXISTS plat;
 DROP TABLE IF EXISTS categorie;

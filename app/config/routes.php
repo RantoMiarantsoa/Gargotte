@@ -49,6 +49,7 @@ $router->get('/plats', [PlatController::class, 'getAll']);
 
 	$router->get('/commandes/@id:[0-9]+', [CommandeController::class,'show']);
 	$router->get('/commandes', [CommandeController::class,'index']);
+<<<<<<< HEAD
     $router->get('/commandes/en-attente', [CommandeController::class, 'enAttente']);
 	$router->post('/commandes/@id/prendre', [CommandeController::class, 'prendre']);
 	$router->get('/commandes/mes-commandes', [CommandeController::class,'getByUtilisateur']);
@@ -56,6 +57,14 @@ $router->get('/plats', [PlatController::class, 'getAll']);
 $router->get('/commandes/@id/modifier', [CommandeController::class,'modifier']);
 
 $router->post('/commandes/@id/modifier', [CommandeController::class,'update']);
+=======
+	$router->get('/commandes/creer', [CommandeController::class, 'create']);
+	$router->post('/commandes', [CommandeController::class, 'store']);
+	$router->post('/commandes/@id:[0-9]+/lignes', [CommandeController::class, 'addLine']);
+	$router->post('/commandes/@id:[0-9]+/lignes/@lineId:[0-9]+/quantite', [CommandeController::class, 'updateLine']);
+	$router->post('/commandes/@id:[0-9]+/lignes/@lineId:[0-9]+/supprimer', [CommandeController::class, 'deleteLine']);
+    
+>>>>>>> 156d7f5 (Etape2 jusqu'a total de la commande recalcule a chaque modification des lignes)
         $router->post('/logout', [UserController::class, 'logout']);
     }, [AuthenticatedMiddleware::class]);
 }, [SecurityHeadersMiddleware::class]);

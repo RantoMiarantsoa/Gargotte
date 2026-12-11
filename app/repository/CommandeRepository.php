@@ -31,12 +31,243 @@ class CommandeRepository{
         return $statement->fetchAll();
     }
 
+    public function getClientsForCreation(): array
+    {
+        $statement = $this->connection->query(
+            'SELECT id_client, nom, telephone
+            FROM clients
+            WHERE supprime_le IS NULL
+            ORDER BY nom COLLATE NOCASE, id_client'
+        );
+
+        return $statement->fetchAll();
+    }
+
+    public function getPlatsForCreation(): array
+    {
+        $statement = $this->connection->query(
+            'SELECT id, nom, prix
+            FROM plat
+            WHERE disponible = 1 AND supprime_le IS NULL
+            ORDER BY nom COLLATE NOCASE, id'
+        );
+
+        return $statement->fetchAll();
+    }
+
+    public function orderExists(int $orderId): bool
+    {
+        $statement = $this->connection->prepare(
+            'SELECT 1 FROM commandes WHERE id = :id AND supprime_le IS NULL'
+        );
+        $statement->execute([':id' => $orderId]);
+
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function canUserModifyOrder(int $orderId, int $userId, string $role): bool
+    {
+        if (in_array($role, ['gestionnaire', 'administrateur'], true)) {
+            return $this->orderExists($orderId);
+        }
+
+        $statement = $this->connection->prepare(
+            'SELECT 1 FROM commandes
+            WHERE id = :id AND id_utilisateur = :user_id AND supprime_le IS NULL'
+        );
+        $statement->execute([
+            ':id' => $orderId,
+            ':user_id' => $userId,
+        ]);
+
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function addLine(int $orderId, int $platId, int $quantity): void
+    {
+        $this->connection->beginTransaction();
+
+        try {
+            if (!$this->orderExists($orderId)) {
+                throw new \InvalidArgumentException('Commande introuvable.');
+            }
+
+            $platStatement = $this->connection->prepare(
+                'SELECT prix FROM plat
+                WHERE id = :id AND disponible = 1 AND supprime_le IS NULL'
+            );
+            $platStatement->execute([':id' => $platId]);
+            $price = $platStatement->fetchColumn();
+            if ($price === false) {
+                throw new \InvalidArgumentException('Le plat sélectionné est indisponible.');
+            }
+
+            $lineStatement = $this->connection->prepare(
+                'INSERT INTO commandes_ligne
+                    (id_commande, id_plat, quantite, prix_unitaire)
+                VALUES
+                    (:order_id, :plat_id, :quantity, :price)'
+            );
+            $lineStatement->execute([
+                ':order_id' => $orderId,
+                ':plat_id' => $platId,
+                ':quantity' => $quantity,
+                ':price' => (int) $price,
+            ]);
+
+            $this->connection->commit();
+        } catch (\Throwable $exception) {
+            if ($this->connection->inTransaction()) {
+                $this->connection->rollBack();
+            }
+
+            throw $exception;
+        }
+    }
+
+    public function updateLineQuantity(int $orderId, int $lineId, int $quantity): bool
+    {
+        $existsStatement = $this->connection->prepare(
+            'SELECT 1 FROM commandes_ligne
+            WHERE id = :line_id AND id_commande = :order_id'
+        );
+        $existsStatement->execute([
+            ':line_id' => $lineId,
+            ':order_id' => $orderId,
+        ]);
+        if ($existsStatement->fetchColumn() === false) {
+            return false;
+        }
+
+        $updateStatement = $this->connection->prepare(
+            'UPDATE commandes_ligne
+            SET quantite = :quantity
+            WHERE id = :line_id AND id_commande = :order_id'
+        );
+        $updateStatement->execute([
+            ':quantity' => $quantity,
+            ':line_id' => $lineId,
+            ':order_id' => $orderId,
+        ]);
+
+        return true;
+    }
+
+    public function deleteLine(int $orderId, int $lineId): bool
+    {
+        $statement = $this->connection->prepare(
+            'DELETE FROM commandes_ligne
+            WHERE id = :line_id AND id_commande = :order_id'
+        );
+        $statement->execute([
+            ':line_id' => $lineId,
+            ':order_id' => $orderId,
+        ]);
+
+        return $statement->rowCount() > 0;
+    }
+
+    /**
+     * Crée une commande et toutes ses lignes atomiquement.
+     *
+     * @param array<int, array{id_plat: int, quantite: int}> $lignes
+     */
+    public function createWithLines(
+        int $clientId,
+        int $userId,
+        string $mode,
+        ?int $numeroTable,
+        ?string $note,
+        array $lignes
+    ): int {
+        if ($lignes === []) {
+            throw new \InvalidArgumentException('Ajoutez au moins un plat à la commande.');
+        }
+
+        $this->connection->beginTransaction();
+
+        try {
+            $clientStatement = $this->connection->prepare(
+                'SELECT 1 FROM clients WHERE id_client = :id AND supprime_le IS NULL'
+            );
+            $clientStatement->execute([':id' => $clientId]);
+            if ($clientStatement->fetchColumn() === false) {
+                throw new \InvalidArgumentException('Le client sélectionné est introuvable.');
+            }
+
+            $commandeStatement = $this->connection->prepare(
+                'INSERT INTO commandes
+                    (id_client, id_utilisateur, mode, statut, numero_table, note)
+                VALUES
+                    (:id_client, :id_utilisateur, :mode, :statut, :numero_table, :note)'
+            );
+            $commandeStatement->execute([
+                ':id_client' => $clientId,
+                ':id_utilisateur' => $userId,
+                ':mode' => $mode,
+                ':statut' => 'en_attente',
+                ':numero_table' => $numeroTable,
+                ':note' => $note,
+            ]);
+            $commandeId = (int) $this->connection->lastInsertId();
+
+            $platStatement = $this->connection->prepare(
+                'SELECT prix FROM plat
+                WHERE id = :id AND disponible = 1 AND supprime_le IS NULL'
+            );
+            $ligneStatement = $this->connection->prepare(
+                'INSERT INTO commandes_ligne
+                    (id_commande, id_plat, quantite, prix_unitaire)
+                VALUES
+                    (:id_commande, :id_plat, :quantite, :prix_unitaire)'
+            );
+
+            foreach ($lignes as $ligne) {
+                $platStatement->execute([':id' => $ligne['id_plat']]);
+                $prix = $platStatement->fetchColumn();
+                if ($prix === false) {
+                    throw new \InvalidArgumentException('Un des plats sélectionnés est indisponible.');
+                }
+
+                $ligneStatement->execute([
+                    ':id_commande' => $commandeId,
+                    ':id_plat' => $ligne['id_plat'],
+                    ':quantite' => $ligne['quantite'],
+                    ':prix_unitaire' => (int) $prix,
+                ]);
+            }
+
+            $this->connection->commit();
+            return $commandeId;
+        } catch (\Throwable $exception) {
+            if ($this->connection->inTransaction()) {
+                $this->connection->rollBack();
+            }
+
+            throw $exception;
+        }
+    }
+
  public function getById(int $id): array
 {
     $sql = '
-        SELECT *
-        FROM vue_detail_commande
-        WHERE id = :id
+        SELECT
+            co.id,
+            co.date_commande,
+            cl.id_client,
+            cl.nom AS nom_client,
+            cl.telephone,
+            l.id AS id_ligne,
+            l.id_plat,
+            p.nom AS nom_plat,
+            l.quantite,
+            l.prix_unitaire
+        FROM commandes AS co
+        JOIN clients AS cl ON cl.id_client = co.id_client
+        LEFT JOIN commandes_ligne AS l ON l.id_commande = co.id
+        LEFT JOIN plat AS p ON p.id = l.id_plat
+        WHERE co.id = :id AND co.supprime_le IS NULL
+        ORDER BY l.id
     ';
 
     $statement = $this->connection->prepare($sql);
