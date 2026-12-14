@@ -15,12 +15,15 @@ DROP TABLE IF EXISTS plat;
 DROP TABLE IF EXISTS categorie;
 DROP TABLE IF EXISTS clients;
 DROP TABLE IF EXISTS utilisateur;
-CREATE TABLE IF NOT EXISTS clients (
-	id_client INTEGER PRIMARY KEY AUTOINCREMENT,
-	nom TEXT NOT NULL,
+
+CREATE TABLE clients (
+    id_client INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
     telephone TEXT NOT NULL UNIQUE,
-	date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-	  supprime_le  TEXT 
+    email TEXT NOT NULL UNIQUE,
+    mot_de_passe_hash TEXT NOT NULL,
+    date_creation TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    supprime_le TEXT
 );
 
 

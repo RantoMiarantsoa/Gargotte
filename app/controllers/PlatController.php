@@ -19,12 +19,39 @@ class PlatController{
         $this->platRepo = new PlatRepository($pdo);
     }
 
-    function getAll():void{
-        $plats = $this->platRepo->getPlat();
-         $this->app->render('plats/index', [
-            'plats' => $plats
-        ]);
-    }
+ public function getAll(): void
+{
+    $page = max(1, (int) ($_GET['page'] ?? 1));
+
+    $limite = 10;
+
+    $tri = $_GET['tri'] ?? 'nom';
+    $ordre = $_GET['ordre'] ?? 'ASC';
+
+    $totalPlats = $this->platRepo->countPlat();
+
+    $totalPages = (int) ceil($totalPlats / $limite);
+    $totalPages = max(1, $totalPages);
+
+    $page = min($page, $totalPages);
+
+    $debut = ($page - 1) * $limite;
+
+    $plats = $this->platRepo->getPlat(
+        $tri,
+        $ordre,
+        $limite,
+        $debut
+    );
+
+    $this->app->render('plats/index', [
+        'plats' => $plats,
+        'page' => $page,
+        'tri' => $tri,
+        'ordre' => $ordre,
+        'totalPages' => $totalPages
+    ]);
+}
     public function show(int $id): void
 {
     $plat = $this->platRepo->getById($id);

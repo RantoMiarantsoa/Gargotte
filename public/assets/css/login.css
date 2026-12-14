@@ -1,0 +1,276 @@
+/* ==============================
+   VARIABLES
+============================== */
+
+:root {
+    --primary: #B81D2A;
+    --primary-dark: #930018;
+    --primary-soft: #FFDAD7;
+    --background: #FFF9F7;
+    --surface: #FFFFFF;
+    --surface-low: #FFF0EF;
+    --surface-mid: #FFE9E7;
+    --text: #e6e2e2;
+   --text-muted: #3f151a;
+    --border: #E3C8C6;
+    --success: #1F5037;
+    --success-bg: #D8EFE0;
+    --warning: #8A5200;
+    --warning-bg: #FFF0CC;
+    --danger: #BA1A1A;
+    --danger-bg: #FFDAD6;
+    --sidebar-width: 260px;
+}
+
+/* ==============================
+   RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ==============================
+   CONTAINER
+============================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(38, 92, 75, 0.22),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(15, 60, 43, 0.25),
+            transparent 40%
+        ),
+        var(--background);
+}
+
+/* ==============================
+   LOGIN CARD
+============================== */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 45px 40px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow:
+        10px 10px 30px rgba(0, 0, 0, 0.25),
+        -5px -5px 20px rgba(255, 255, 255, 0.015);
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+
+    border-radius: 18px;
+    font-size: 30px;
+    font-weight: bold;
+    color: rgb(181, 26, 26);
+
+    box-shadow: 0 5px 20px rgba(15, 60, 43, 0.4);
+}
+
+.login-header h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+
+    background: #111A15;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text);
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-group input::placeholder {
+    color: #fbfbfb;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(38, 92, 75, 0.18);
+}
+
+/* ==============================
+   ERRORS
+============================== */
+
+.error-message {
+    margin-top: 8px;
+    color: var(--danger);
+    font-size: 12px;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.login-button:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(15, 60, 43, 0.3);
+}
+
+.login-button span {
+    font-size: 20px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.login-footer {
+    text-align: center;
+    margin-top: 27px;
+    font-size: 13px;
+}
+
+.login-footer p {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.login-footer a {
+    color: #70B99A;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   BOTTOM
+============================== */
+
+.login-bottom {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.login-bottom span {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #70B99A;
+}
+
+.login-bottom p {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+
+    .login-card {
+        padding: 35px 23px;
+    }
+
+    .login-header h1 {
+        font-size: 22px;
+    }
+
+}

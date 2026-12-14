@@ -11,25 +11,49 @@ class CommandeRepository{
         $this->connection = $connection;
     }
 
-    public function getAll():array{
-        $sql = '
-         SELECT
+  public function getAll(
+    string $tri = 'date_commande',
+    string $ordre = 'DESC'
+): array {
+
+   
+    $colonnesAutorisees = [
+        'id' => 'co.id',
+        'nom_client' => 'cl.nom COLLATE NOCASE',
+        'telephone' => 'cl.telephone',
+        'date_commande' => 'co.date_commande',
+        'statut' => 'co.statut'
+    ];
+
+ 
+    if (!isset($colonnesAutorisees[$tri])) {
+        $tri = 'date_commande';
+    }
+
+    // Vérifier le sens du tri
+    $ordre = strtoupper($ordre) === 'ASC' ? 'ASC' : 'DESC';
+
+    $colonne = $colonnesAutorisees[$tri];
+
+    $sql = "
+        SELECT
             co.id,
             co.date_commande,
             cl.id_client,
             cl.nom AS nom_client,
             cl.telephone,
-            co.statut
+            co.statut,
+            co.id_utilisateur
         FROM commandes AS co
         JOIN clients AS cl ON co.id_client = cl.id_client
-        ORDER BY co.date_commande DESC
-        ';
+        ORDER BY $colonne $ordre, co.id DESC
+    ";
 
-        $statement = $this->connection->prepare($sql);
-        $statement->execute();
+    $statement = $this->connection->prepare($sql);
+    $statement->execute();
 
-        return $statement->fetchAll();
-    }
+    return $statement->fetchAll(PDO::FETCH_ASSOC);
+}
 
     public function getClientsForCreation(): array
     {

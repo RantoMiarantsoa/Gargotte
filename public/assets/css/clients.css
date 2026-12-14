@@ -1,0 +1,392 @@
+
+/* =========================================
+   CLIENTS - INTRODUCTION
+========================================= */
+
+.clients-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.clients-intro h2 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 22px;
+}
+
+.clients-intro p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.clients-total {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* =========================================
+   FILTRES
+========================================= */
+
+.clients-toolbar {
+    padding: 18px;
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.clients-filtres {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.filtre-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 180px;
+}
+
+.filtre-group label {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtre-group select {
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+.filtre-group select:focus {
+    border-color: var(--primary);
+}
+
+/* =========================================
+   CARTE DU TABLEAU
+========================================= */
+
+.clients-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.clients-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.clients-card-header h3 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 17px;
+}
+
+.clients-card-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.clients-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: var(--surface-low);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   TABLEAU
+========================================= */
+
+.clients-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.clients-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.clients-table th {
+    padding: 15px 20px;
+    background: var(--surface-low);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.clients-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.clients-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.clients-table tbody tr:hover {
+    background: var(--background);
+}
+
+/* =========================================
+   INFORMATIONS CLIENT
+========================================= */
+
+.client-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.client-name strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.client-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--surface-mid);
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.client-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.client-phone i {
+    color: var(--primary);
+}
+
+.client-date {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   LIEN DETAIL
+========================================= */
+
+.client-detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.client-detail-link:hover {
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.client-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.client-actions form {
+    margin: 0;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.edit-action {
+    background: var(--surface-low);
+    color: var(--primary);
+}
+
+.edit-action:hover {
+    background: var(--surface-mid);
+}
+
+.delete-action {
+    background: #FCE8E8;
+    color: #B42318;
+}
+
+.delete-action:hover {
+    background: #F8D5D5;
+}
+
+/* =========================================
+   AUCUN CLIENT
+========================================= */
+
+.clients-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--surface-low);
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.clients-empty h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+.clients-empty p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.clients-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.pagination-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pagination-link:hover:not(.disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pagination-link.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-info {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .clients-intro {
+        align-items: flex-start;
+    }
+
+    .clients-filtres {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtre-group {
+        width: 100%;
+    }
+
+    .clients-card-header {
+        align-items: flex-start;
+    }
+
+    .clients-pagination {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .clients-card-header {
+        flex-direction: column;
+    }
+
+    .clients-total {
+        font-size: 12px;
+    }
+
+    .pagination-info {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+}

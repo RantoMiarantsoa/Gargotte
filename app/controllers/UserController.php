@@ -169,7 +169,7 @@ public function storeLogin(): void
         'email' => $utilisateur['email'],
         'role' => $utilisateur['role']
     ];
-    $this->app->redirect('/');
+    $this->app->redirect('/plats');
 }
 public function logout(): void
 {

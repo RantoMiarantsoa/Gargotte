@@ -78,7 +78,7 @@ Contrainte sur le stock : la quantité disponible doit être positive ou nulle. 
 | Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
 | Liste et détail d'une commande avec le client et les lignes | [x] | 11/12/2026 | 3930 |
 | Un utilisateur ne modifie que ses propres commandes | [x] |11/12/2026 | 3930|
-| Annulation d'une commande par le gestionnaire | [ ] | … | … |
+| Annulation d'une commande par le gestionnaire | [x] |11/12/2026 | 3930|
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
 
@@ -94,14 +94,16 @@ Contrainte sur le stock : la quantité disponible doit être positive ou nulle. 
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
-| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
+| Tri par colonne sur l'ensemble des données (côté serveur) | [x] | 13/12/2026 | 3930 |
+| Recherche textuelle avec délai de déclenchement |  [x] | 13/12/2026 | 3930 |
 | Filtres (statut, date, catégorie) | [ ] | … | … |
 | Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Message clair quand aucun résultat ne correspond |  [x] | 13/12/2026 | 3930 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
-
+1. Vue (HTML) : l'utilisateur sélectionne un filtre et envoie ses critères au contrôleur via un formulaire GET.
+2. Contrôleur : récupère et valide les paramètres, puis les transmet au Repository.
+3. Repository : construit la requête SQL avec des paramètres liés  pour récupérer les résultats dans la base de données.
 …
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …

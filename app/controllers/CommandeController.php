@@ -22,12 +22,26 @@ class CommandeController
         $this->commandeRepository = new CommandeRepository($pdo);
     }
 
-   public function index(): void
+  public function index(): void
 {
-    $commandes = $this->commandeRepository->getAll();
+    $request = $this->app->request();
+
+    $tri = $request->query['tri'] ?? 'date_commande';
+    $ordre = $request->query['ordre'] ?? 'DESC';
+
+    $tri = is_string($tri) ? $tri : 'date_commande';
+    $ordre = is_string($ordre) ? strtoupper($ordre) : 'DESC';
+
+    if (!in_array($ordre, ['ASC', 'DESC'], true)) {
+        $ordre = 'DESC';
+    }
+
+    $commandes = $this->commandeRepository->getAll($tri, $ordre);
 
     $this->app->render('commandes/index', [
-        'commandes' => $commandes
+        'commandes' => $commandes,
+        'tri' => $tri,
+        'ordre' => $ordre
     ]);
 }
 
@@ -46,7 +60,6 @@ public function show(int $id):void{
     ]);
 
 }
-<<<<<<< HEAD
 public function enAttente(): void
 {
     $commandes = $this->commandeRepository->getCommandeEnAttente();
@@ -218,7 +231,7 @@ public function annuler(int $id_commande): void
     }
 
     $this->app->redirect('/commandes');
-=======
+}
 
 public function create(): void
 {
@@ -418,6 +431,5 @@ private function authorizeOrderModification(int $orderId): void
     if (!$this->commandeRepository->canUserModifyOrder($orderId, $userId, $role)) {
         $this->app->halt(403, 'Vous ne pouvez pas modifier cette commande.');
     }
->>>>>>> 156d7f5 (Etape2 jusqu'a total de la commande recalcule a chaque modification des lignes)
 }
 }

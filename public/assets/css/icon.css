@@ -1,0 +1,42 @@
+/* Icônes Bootstrap chargées depuis le dossier vendor local */
+
+.mobile-menu-button .bi {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.button .bi {
+    font-size: 1rem;
+    line-height: 1;
+    vertical-align: -0.1em;
+}
+
+.search-box .bi,
+.empty-search .bi {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.empty-search .bi {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+/* Icônes de la sidebar */
+.sidebar .nav-link > .bi {
+    font-size: 20px;
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.sidebar .brand-icon .bi {
+    font-size: 27px;
+}
+
+.sidebar .user-avatar .bi {
+    font-size: 32px;
+}
+
+.sidebar .logout-link .bi {
+    font-size: 20px;
+}

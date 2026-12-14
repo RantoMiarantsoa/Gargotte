@@ -39,13 +39,14 @@ INSERT INTO plat (nom, prix, id_categorie, disponible) VALUES
 -- ==========================================
 -- 4. CLIENTS
 -- ==========================================
-
-INSERT INTO clients (nom, telephone) VALUES
-('Rakoto Jean', '0341234567'),
-('Rabe Marie', '0321234567'),
-('Ranaivo Paul', '0331234567'),
-('Andry Solo', '0349876543');
-
+-- 123456 mdp
+INSERT INTO clients (nom, telephone, email, mot_de_passe_hash) VALUES
+('Rakoto Jean', '0341234567', 'jean.rakoto@gmail.com', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'),
+('Rabe Marie', '0321234567', 'marie.rabe@gmail.com', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'),
+('Ranaivo Paul', '0331234567', 'paul.ranaivo@gmail.com', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'),
+('Andry Solo', '0349876543', 'solo.andry@gmail.com', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'),
+('Rasolofoniaina Hery', '0324567890', 'hery.rasolo@gmail.com', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'),
+('Rakotomalala Fara', '0334567890', 'fara.rakoto@gmail.com', '$2y$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy');
 
 -- ==========================================
 -- 5. COMMANDES

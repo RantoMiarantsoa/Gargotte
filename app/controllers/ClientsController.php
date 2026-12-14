@@ -23,22 +23,48 @@ class ClientsController
     }
 
  
-    public function index(): void
-    {
-        $pageInput = $this->app->request()->query['page'] ?? 1;
 
-        $validatedPage = is_scalar($pageInput)
-            ? filter_var($pageInput, FILTER_VALIDATE_INT)
-            : false;
 
-        $page = $validatedPage === false
-            ? 1
-            : max(1, $validatedPage);
+public function index(): void
+{
+    $request = $this->app->request();
 
-        $data = $this->clients->paginate($page);
+    // Récupération de la page
+    $pageInput = $request->query['page'] ?? 1;
 
-        $this->app->render('clients/index', $data);
+    $page = is_scalar($pageInput)
+        ? max(1, (int) $pageInput)
+        : 1;
+
+    // Récupération du tri
+    $triInput = $request->query['tri'] ?? 'nom';
+
+    $tri = is_string($triInput) ? $triInput : 'nom';
+
+    // Récupération de l'ordre
+    $ordreInput = $request->query['ordre'] ?? 'ASC';
+
+    $ordre = is_string($ordreInput)
+        ? strtoupper($ordreInput)
+        : 'ASC';
+
+    if (!in_array($ordre, ['ASC', 'DESC'], true)) {
+        $ordre = 'ASC';
     }
+
+    // Récupération des clients
+    $data = $this->clients->paginate(
+        $page,
+        10,
+        $tri,
+        $ordre
+    );
+
+    $this->app->render('clients/index', $data + [
+        'tri' => $tri,
+        'ordre' => $ordre
+    ]);
+}
 
   
 	

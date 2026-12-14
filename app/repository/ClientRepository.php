@@ -19,39 +19,66 @@ class ClientRepository
     /**
      * Récupérer les clients avec pagination.
      */
-    public function paginate(int $requestedPage, int $perPage = 10): array
-    {
-        $total = (int) $this->connection
-            ->query('SELECT COUNT(*) FROM clients WHERE supprime_le IS NULL')
-            ->fetchColumn();
+  
+public function paginate(
+    int $requestedPage,
+    int $perPage = 10,
+    string $tri = 'nom',
+    string $ordre = 'ASC'
+): array {
 
-        $pages = max(1, (int) ceil($total / $perPage));
-        $page = min(max(1, $requestedPage), $pages);
-        $offset = ($page - 1) * $perPage;
+    // Colonnes autorisées pour le tri
+    $colonnesAutorisees = [
+        'nom' => 'nom COLLATE NOCASE',
+        'telephone' => 'telephone',
+        'date_creation' => 'date_creation'
+    ];
 
-        $sql = '
-            SELECT id_client, nom, telephone, date_creation
-            FROM clients
-            WHERE supprime_le IS NULL
-            ORDER BY nom COLLATE NOCASE, id_client
-            LIMIT :limit OFFSET :offset
-        ';
-
-        $statement = $this->connection->prepare($sql);
-
-        $statement->bindValue(':limit', $perPage, PDO::PARAM_INT);
-        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
-
-        $statement->execute();
-
-        return [
-            'clients' => $statement->fetchAll(),
-            'page' => $page,
-            'pages' => $pages,
-            'total' => $total,
-            'perPage' => $perPage,
-        ];
+    // Vérifier la colonne
+    if (!isset($colonnesAutorisees[$tri])) {
+        $tri = 'nom';
     }
+
+    // Vérifier le sens du tri
+    $ordre = strtoupper($ordre) === 'DESC' ? 'DESC' : 'ASC';
+
+    $colonne = $colonnesAutorisees[$tri];
+
+    // Compter les clients
+    $total = (int) $this->connection
+        ->query('SELECT COUNT(*) FROM clients WHERE supprime_le IS NULL')
+        ->fetchColumn();
+
+    // Calculer la pagination
+    $pages = max(1, (int) ceil($total / $perPage));
+    $page = min(max(1, $requestedPage), $pages);
+    $offset = ($page - 1) * $perPage;
+
+    // Récupérer les clients avec tri
+    $sql = "
+        SELECT id_client, nom, telephone, email, date_creation
+        FROM clients
+        WHERE supprime_le IS NULL
+        ORDER BY $colonne $ordre, id_client ASC
+        LIMIT :limit OFFSET :offset
+    ";
+
+    $statement = $this->connection->prepare($sql);
+
+    $statement->bindValue(':limit', $perPage, PDO::PARAM_INT);
+    $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+    $statement->execute();
+
+    return [
+        'clients' => $statement->fetchAll(),
+        'page' => $page,
+        'pages' => $pages,
+        'total' => $total,
+        'perPage' => $perPage,
+    ];
+}
+
 
     /**
      * Récupérer un client et ses commandes.
@@ -75,7 +102,7 @@ class ClientRepository
         }
 
         $sql = '
-            SELECT id, mode, statut, numero_table,date_creation as date_commande
+            SELECT id, mode, statut, numero_table, date_commande
             FROM commandes
             WHERE id_client = :id
             AND supprime_le IS NULL
