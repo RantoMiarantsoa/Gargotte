@@ -1,0 +1,151 @@
+
+/* =================================
+   MODIFIER CLIENT
+================================= */
+
+.modifier-client {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #292524;
+}
+
+/* En-tête */
+
+.modifier-client-header {
+    margin-bottom: 25px;
+}
+
+.modifier-client-header h1 {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Carte du formulaire */
+
+.modifier-client-card {
+    background: #ffffff;
+    border: 1px solid #eee9e7;
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+/* Formulaire */
+
+.modifier-client-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.modifier-client-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.modifier-client-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #57534e;
+}
+
+.modifier-client-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e7e1de;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #292524;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.modifier-client-group input:focus {
+    border-color: #B81D2A;
+    box-shadow: 0 0 0 3px rgba(184, 29, 42, 0.08);
+}
+
+/* Erreurs */
+
+.modifier-client-error {
+    color: #c0392b;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Boutons */
+
+.modifier-client-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-enregistrer {
+    height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: #B81D2A;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-enregistrer:hover {
+    background: #951723;
+}
+
+.btn-annuler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid #e7e1de;
+    border-radius: 8px;
+    color: #57534e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-annuler:hover {
+    background: #f5f1ef;
+    color: #B81D2A;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .modifier-client {
+        padding: 18px;
+    }
+
+    .modifier-client-header h1 {
+        font-size: 23px;
+    }
+
+    .modifier-client-card {
+        padding: 20px;
+    }
+
+    .modifier-client-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-enregistrer,
+    .btn-annuler {
+        width: 100%;
+    }
+}
