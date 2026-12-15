@@ -1,0 +1,143 @@
+
+/* =================================
+   DETAIL DU PLAT - GARGOTTE
+================================= */
+
+.plat-detail-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #292524;
+}
+
+/* Carte principale */
+
+.plat-detail {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #eee9e7;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+/* Nom du plat */
+
+.plat-detail h1 {
+    margin: 0 0 18px;
+    color: #292524;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* Catégorie */
+
+.categorie {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 7px 12px;
+    background: #f8f5f3;
+    color: #78716c;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Prix */
+
+.prix {
+    margin: 28px 0 20px;
+    color: #B81D2A;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Date */
+
+.date {
+    margin: 0 0 22px;
+    color: #78716c;
+    font-size: 14px;
+}
+
+.date strong {
+    color: #44403c;
+    font-weight: 600;
+}
+
+/* Séparateur */
+
+.plat-detail hr {
+    border: 0;
+    border-top: 1px solid #f0ecea;
+    margin: 25px 0;
+}
+
+/* Disponibilité */
+
+.disponibilite {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.disponible {
+    background: #e4f5e9;
+    color: #287543;
+}
+
+.indisponible {
+    background: #fde8e7;
+    color: #b42318;
+}
+
+/* Bouton retour */
+
+.retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 11px 16px;
+    background: #B81D2A;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #B81D2A;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.retour:hover {
+    background: #951723;
+    border-color: #951723;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .plat-detail-page {
+        padding: 18px;
+    }
+
+    .plat-detail {
+        padding: 22px;
+        margin: 15px auto;
+    }
+
+    .plat-detail h1 {
+        font-size: 23px;
+    }
+
+    .prix {
+        font-size: 24px;
+    }
+}
