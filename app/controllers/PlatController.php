@@ -3,12 +3,12 @@
 
 namespace app\controllers;
 
-use app\repository\PlatRepository;
+use app\model\PlatModel;
 use flight\Engine;
 
 class PlatController{
  private Engine $app;
-    private PlatRepository $platRepo;
+    private PlatModel $platRepo;
 
     public function __construct(Engine $app)
     {
@@ -16,7 +16,7 @@ class PlatController{
 
         $pdo = require __DIR__ . '/../connexion/db.php';
 
-        $this->platRepo = new PlatRepository($pdo);
+        $this->platRepo = new PlatModel($pdo);
     }
 
  public function getAll(): void

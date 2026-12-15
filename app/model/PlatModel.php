@@ -1,9 +1,9 @@
 <?php
-namespace app\repository;
+namespace app\model;
 
 use PDO;
 
-class PlatRepository{
+class PlatModel{
       private PDO $connection;
 
     public function __construct(PDO $connection)

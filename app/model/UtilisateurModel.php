@@ -1,9 +1,9 @@
 <?php
-namespace app\repository;
+namespace app\model;
 
 use PDO;
 
-class UtilisateurRepository
+class UtilisateurModel
 {
     private PDO $connection;
 

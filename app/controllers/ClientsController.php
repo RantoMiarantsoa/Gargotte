@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
-use app\repository\ClientRepository;
+use app\model\ClientModel;
 use flight\Engine;
 
 class ClientsController
 {
     private Engine $app;
-    private ClientRepository $clients;
+    private ClientModel $clients;
 
 
     public function __construct(Engine $app)
@@ -19,7 +19,7 @@ class ClientsController
 
         $pdo = require __DIR__ . '/../connexion/db.php';
 
-        $this->clients = new ClientRepository($pdo);
+        $this->clients = new ClientModel($pdo);
     }
 
  

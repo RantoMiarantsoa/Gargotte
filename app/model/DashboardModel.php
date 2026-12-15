@@ -1,9 +1,9 @@
 <?php
-namespace app\repository;
+namespace app\model;
 
 use PDO;
 
-class DashboardRepository{
+class DashboardModel{
       private PDO $connection;
 
     public function __construct(PDO $connection)

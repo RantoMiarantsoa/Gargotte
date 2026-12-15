@@ -1,44 +1,67 @@
 # Répartition du travail en binôme — TP Webservices REST (FlightPHP)
 
+**Contexte** : on reprend l'ancien projet. Le back (pages HTML FlightPHP + SQLite) existe déjà. La partie 1 devient donc un **audit et une mise en conformité**, pas une écriture depuis zéro.
 **Durée totale** : 3 h
 **Binôme** : Étudiant A et Étudiant B (à remplacer par vos noms)
 
+---
+
 ## 1. Principe de répartition
 
-Les deux étudiants travaillent **en parallèle** sur des fichiers différents pour éviter les conflits Git, avec des **points de synchronisation** où l'on fusionne et où l'on teste ensemble.
+Les deux étudiants travaillent **en parallèle** sur des fichiers différents (moins de conflits Git), avec **3 points de synchronisation**.
 
-| Rôle | Étudiant A : « Cœur backend » | Étudiant B : « API, qualité et documentation » |
-|------|-------------------------------|------------------------------------------------|
-| Domaine | Modèle, contrôleurs CRUD v1, contrôleur v2 | Réponses JSON, erreurs, tests, présentateurs, dépréciation, doc |
+| | Étudiant A : « Modèle et contrôleurs » | Étudiant B : « API, qualité et documentation » |
+|---|---|---|
+| Domaine | Mise en conformité du modèle, contrôleurs CRUD v1, contrôleur v2 | Réponses JSON, erreurs, tests, présentateurs, dépréciation, doc |
 | Fichiers principaux | `models/CommandeModel.php`, `api/v1/CommandeControllerV1.php`, `api/v2/CommandeControllerV2.php` | `api/Reponse.php`, `api/routes.php`, `api/*/CommandePresenter*.php`, `api/DeprecationMiddleware.php`, `tests/`, `docs/API.md` |
-| Parties du TP | 1, 2, 4, 5 + partie du 7 | 3, 6, 8, 9 + partie du 7 |
-
-> Les deux rôles sont équilibrés. Échangez-vous les rôles sur la partie 10 (facultative) si vous avez le temps.
+| Parties du TP | 1 (modèle), 2, 4, 5, 7 (partie modèle + contrôleur v2) | 1 (audit routes web), 3, 6, 7 (présentateurs, routes, erreurs), 8, 9 |
 
 ---
 
-## 2. Planning détaillé
+## 2. Étape 0 : audit du back existant (en commun, 15 min)
+
+À faire **ensemble** avant de se séparer. Notez le résultat dans `Suivi-TP-Webservice.md`.
+
+- [ ] Branche `etape-1-webservice` créée, tag `v0` posé, l'application démarre.
+- [ ] `curl -i http://localhost:8000/<ressource>` fonctionne.
+- [ ] Existe-t-il déjà une classe de modèle ? Quelles méthodes (`lister`, `trouver`, `creer`, `modifier`, `supprimer`) manquent ?
+- [ ] Reste-t-il du **SQL dans les routes ou les vues** ? (rechercher `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `->query(`, `->prepare(`)
+- [ ] Reste-t-il du **HTML dans le modèle** ?
+- [ ] Les requêtes sont-elles **préparées** (pas de concaténation) ?
+- [ ] La ressource principale est-elle bien `commandes` ? Sinon, choisir le nom définitif et l'appliquer partout.
+
+**Résultat de l'audit → décide la charge de la partie 1 :**
+
+| Constat | Action |
+|---------|--------|
+| Modèle complet, aucun SQL dans les routes | Partie 1 faite, on la coche et on gagne 30 min |
+| Modèle partiel | A complète les méthodes manquantes |
+| SQL dans les routes web | B extrait ce SQL vers le modèle avec A (A garde la propriété du fichier modèle) |
+
+---
+
+## 3. Planning détaillé
 
 | Horaire | Étudiant A | Étudiant B | Sync |
 |---------|-----------|-----------|------|
-| **0 h 00 – 0 h 15** | **Ensemble : Partie 0** (branche, tag `v0`, vérification de l'application et de `curl`). Création du fichier `Suivi-TP-Webservice.md`. Accord sur les conventions (voir section 4). | | Oui |
-| **0 h 15 – 0 h 45** | **Partie 1** : `CommandeModel` (`lister`, `trouver`, `creer`, `modifier`, `supprimer`), puis adaptation des routes web | **Partie 3** : `api/Reponse.php`, gestionnaire `notFound` en JSON pour `/api` | |
-| **0 h 45 – 1 h 00** | **Partie 2** : `api/routes.php` (groupe `/api/v1`), `CommandeControllerV1::lister` et `lire` | **Partie 6** : exercice de classification compatible/cassant (6 cas) dans le fichier de suivi. Début du squelette de `tests/v1.sh` | |
-| **1 h 00 – 1 h 05** | **Point de synchronisation n° 1** : fusion des branches, test de `GET /api/v1/commandes` et du 404 | | Oui |
-| **1 h 05 – 1 h 30** | **Partie 4** : `POST`, `PUT`, `DELETE`, en-tête `Location`, lecture du corps JSON | **Tests v1** : compléter `tests/v1.sh` (liste, une commande, 404, création, modification, suppression). Relire le code de A. | |
-| **1 h 30 – 1 h 45** | **Partie 5** : `CommandeModel::valider()` appelée dans POST/PUT **et** dans le formulaire web | Préparer `CommandePresenterV1` et `CommandePresenterV2` (fichiers seuls, sans toucher aux contrôleurs) | |
-| **1 h 45 – 1 h 55** | **Point de synchronisation n° 2 (critique)** : fusion, puis **enregistrement des réponses de référence de la v1** (`tests/v1.sh`). Pose d'un tag provisoire. **Aucune modification du modèle avant cette étape.** | | Oui |
-| **1 h 55 – 2 h 30** | **Partie 7 (modèle + contrôleur v2)** : `lister($statut, $limite, $decalage)`, `compter($statut)`, puis `CommandeControllerV2` (pagination, filtre, `meta`) | **Partie 7 (présentation + routes)** : appliquer `CommandePresenterV1` dans le contrôleur v1 (`array_map`), groupe `/api/v2` dans `routes.php`, format d'erreur v2 (`code`, `message`, `champs`) | |
-| **2 h 30 – 2 h 40** | Relance de `tests/v1.sh` et `diff` avec les références : la v1 doit être identique | Écriture de `tests/v2.sh` (liste paginée, filtre, 404, validation, création) | |
-| **2 h 40 – 2 h 50** | **Partie 8** : *revue croisée* du `DeprecationMiddleware` écrit par B, test des en-têtes avec `curl -i` | **Partie 8** : `DeprecationMiddleware`, application au groupe v1 uniquement, test de `/api/v9/commandes` | |
-| **2 h 50 – 3 h 00** | **Partie 9 (moitié A)** : routes et exemples `curl` de la v1 et de la v2 dans `docs/API.md` | **Partie 9 (moitié B)** : tableau des différences v1/v2, calendrier (dépréciation, `Sunset`), conseil de migration | |
-| **3 h 00 (fin)** | **Ensemble** : relecture finale, tag `v1.0-api`, remplissage du suivi IA | | Oui |
+| **0 h 00 – 0 h 15** | **Ensemble : partie 0 + audit** (section 2) | | Oui |
+| **0 h 15 – 0 h 35** | **Partie 1 (modèle)** : compléter `CommandeModel` selon l'audit, requêtes préparées | **Partie 1 (routes web)** : retirer tout SQL restant des routes et vues, les faire appeler le modèle. Créer l'arborescence `api/` | |
+| **0 h 35 – 1 h 00** | **Partie 2** : `api/routes.php` (groupe `/api/v1`), `CommandeControllerV1::lister` et `lire` | **Partie 3** : `api/Reponse.php`, gestionnaire `notFound` en JSON pour `/api`. Puis **partie 6** (exercice compatible/cassant) | |
+| **1 h 00 – 1 h 05** | **Point de synchronisation n° 1** : fusion, test de la liste et des 404 | | Oui |
+| **1 h 05 – 1 h 30** | **Partie 4** : `POST`, `PUT`, `DELETE`, en-tête `Location`, lecture du corps JSON | **`tests/v1.sh`** : au moins 6 appels (liste, une commande, 404, création, modification, suppression). Relecture du code de A | |
+| **1 h 30 – 1 h 45** | **Partie 5** : `CommandeModel::valider()`, appelée dans POST/PUT **et** dans le formulaire web | Écrire `CommandePresenterV1` et `CommandePresenterV2` (fichiers seuls, sans toucher aux contrôleurs) | |
+| **1 h 45 – 1 h 55** | **Point de synchronisation n° 2 (critique)** : fusion, puis **enregistrement des réponses de référence de la v1**. **Aucune modification du modèle avant cette étape.** | | Oui |
+| **1 h 55 – 2 h 30** | **Partie 7 (modèle + contrôleur v2)** : `lister($statut, $limite, $decalage)`, `compter($statut)`, `CommandeControllerV2` (pagination, filtre, `meta`) | **Partie 7 (présentation + routes)** : présentateur v1 appliqué via `array_map` dans le contrôleur v1, groupe `/api/v2`, format d'erreur v2 (`code`, `message`, `champs`) | |
+| **2 h 30 – 2 h 40** | Relancer `tests/v1.sh` et `diff` avec les références : la v1 doit être identique | Écrire `tests/v2.sh` (liste paginée, filtre, 404, validation, création) | |
+| **2 h 40 – 2 h 50** | Revue croisée du middleware, test des en-têtes avec `curl -i` | **Partie 8** : `DeprecationMiddleware` sur le groupe v1 uniquement, test de `/api/v9/commandes` | |
+| **2 h 50 – 3 h 00** | **Partie 9 (moitié A)** : routes et exemples `curl` v1 et v2 dans `docs/API.md` | **Partie 9 (moitié B)** : tableau v1/v2, calendrier (`Deprecation`, `Sunset`), conseil de migration | |
+| **Fin** | **Ensemble** : relecture finale, tag `v1.0-api`, suivi IA rempli | | Oui |
 
-> Si vous manquez de temps : la partie 10 est facultative et la rédaction de `API.md` peut être répartie plus tôt (B peut commencer le squelette dès 2 h 30).
+> **Si l'audit montre que le modèle est déjà propre** (partie 1 terminée en 5 min) : A démarre la partie 2 dès 0 h 20 et B avance sur les tests. Le temps gagné sert à la **partie 10** (facultative) : `GET /api` listant les versions et en-tête `X-API-Version`, à se répartir (A : `X-API-Version`, B : `GET /api`).
 
 ---
 
-## 3. Répartition des questions du TP (à répondre dans le fichier de suivi)
+## 4. Répartition des questions du TP (fichier de suivi)
 
 | Question | Responsable | Relecteur |
 |----------|-------------|-----------|
@@ -47,40 +70,39 @@ Les deux étudiants travaillent **en parallèle** sur des fichiers différents p
 | Partie 6, exercice (6 classements) | B | A |
 | Partie 7, Q1 (pourquoi pas de SQL dupliqué ?) | A | B |
 | Partie 7, Q2 (où modifier une règle de validation ?) | B | A |
-| Partie 7, Q3 (changement ajoutable à la v1 sans casse) | A et B ensemble | |
+| Partie 7, Q3 (changement ajoutable à la v1) | A et B ensemble | |
 
 ---
 
-## 4. Conventions Git du binôme
+## 5. Conventions Git
 
-1. Branche commune : `etape-1-webservice` (fixée par le TP).
-2. Chacun travaille sur une **sous-branche** : `etape-1-webservice-A` et `etape-1-webservice-B`.
-3. On fusionne dans `etape-1-webservice` **uniquement aux points de synchronisation**, après avoir testé avec `curl`.
-4. **Un commit par partie**, avec le message prescrit par le TP (ex. `feat(api): GET /api/v1/commandes`). Le commit est fait par la personne responsable de la partie.
-5. Avant de commencer un bloc : `git pull` ; avant de fusionner : relancer l'application et `tests/v1.sh`.
-6. En cas de conflit : celui qui fusionne le résout, l'autre valide.
-7. Tags : `v0` (début, partie 0) puis `v1.0-api` (fin du TP, posé ensemble).
+1. Branche commune : `etape-1-webservice`. Chacun a sa sous-branche : `etape-1-webservice-A` et `etape-1-webservice-B`.
+2. Fusion dans `etape-1-webservice` **uniquement aux points de synchronisation**, après test avec `curl`.
+3. **Un commit par partie**, avec le message prescrit par le TP (ex. `refactor: extraction du modèle Commande`). Le responsable de la partie fait le commit.
+4. `git pull` avant de commencer un bloc ; relancer l'application et `tests/v1.sh` avant de fusionner.
+5. En cas de conflit : celui qui fusionne résout, l'autre valide.
+6. Tags : `v0` au début, `v1.0-api` à la fin (posé ensemble).
 
-### Fichiers à ne pas modifier à deux en même temps
+### Propriété des fichiers
 
-| Fichier | Propriétaire pendant le TP | Remarque |
-|---------|----------------------------|----------|
-| `models/CommandeModel.php` | A | B propose ses besoins à A plutôt que d'éditer le fichier |
-| `api/routes.php` | B (A ajoute ses routes v1 jusqu'au point n° 1, puis B reprend) | Ajouter une route à la fois, commit rapide |
-| `api/v1/CommandeControllerV1.php` | A (B ne touche que l'appel au présentateur à l'étape 7) | |
-| `api/v2/*` | A pour le contrôleur, B pour le présentateur | Fichiers séparés, pas de conflit |
-| `tests/`, `docs/`, `api/Reponse.php`, `DeprecationMiddleware.php` | B | A relit |
-| `Suivi-TP-Webservice.md` | Les deux | Chacun écrit sa section, commit séparé |
+| Fichier | Propriétaire | Remarque |
+|---------|--------------|----------|
+| `models/CommandeModel.php` | A | B transmet ses besoins à A, n'édite pas le fichier |
+| Routes web et vues existantes | B | Seulement pour retirer le SQL (partie 1) |
+| `api/routes.php` | A jusqu'au point n° 1, puis B | Une route à la fois, commits courts |
+| `api/v1/CommandeControllerV1.php` | A | B n'ajoute que l'appel au présentateur à l'étape 7 |
+| `api/v2/*` | A (contrôleur), B (présentateur) | Fichiers séparés |
+| `tests/`, `docs/`, `Reponse.php`, `DeprecationMiddleware.php` | B | A relit |
+| `Suivi-TP-Webservice.md` | Les deux | Chacun sa section, commits séparés |
 
 ---
 
-## 5. Points de contrôle communs
+## 6. Points de contrôle communs
 
 ### Point n° 1 (1 h 00)
-- [ ] `GET /api/v1/commandes` renvoie 200 et du JSON valide.
-- [ ] `GET /api/v1/commandes/99999` renvoie 404 en JSON.
-- [ ] `GET /api/v1/inconnu` renvoie 404 en JSON.
-- [ ] Les pages web fonctionnent toujours.
+- [ ] `GET /api/v1/commandes` : 200 et JSON valide.
+- [ ] `GET /api/v1/commandes/99999` et `/api/v1/inconnu` : 404 en JSON.
+- [ ] Les pages web existantes fonctionnent toujours (rien n'a régressé avec le refactor).
 
 ### Point n° 2 (1 h 55) — avant la version 2
 - [ ] POST (201 + `Location`), PUT (200), DELETE (204) fonctionnent.
@@ -88,40 +110,42 @@ Les deux étudiants travaillent **en parallèle** sur des fichiers différents p
 - [ ] Les réponses de référence de la v1 sont enregistrées.
 - [ ] Aucun SQL dans les routes ni dans les contrôleurs.
 
-### Fin du TP (3 h 00)
+### Fin du TP
 - [ ] `diff` de la v1 : identique (hors en-têtes de dépréciation).
 - [ ] v2 conforme aux 6 changements du cahier.
 - [ ] En-têtes `Deprecation`, `Sunset`, `Link` sur la v1 **uniquement**.
-- [ ] `docs/API.md` complet, `tests/v1.sh` et `tests/v2.sh` fournis.
-- [ ] Un commit par partie, tag `v1.0-api` posé.
-- [ ] `Suivi-TP-Webservice.md` rempli, avec **l'usage de l'IA noté** par chacun.
+- [ ] `docs/API.md`, `tests/v1.sh` et `tests/v2.sh` fournis.
+- [ ] Un commit par partie, tag `v1.0-api`.
+- [ ] `Suivi-TP-Webservice.md` rempli, **usage de l'IA noté**.
 
 ---
 
-## 6. Suivi de l'usage de l'IA (à copier dans `Suivi-TP-Webservice.md`)
+## 7. Suivi de l'usage de l'IA (à copier dans `Suivi-TP-Webservice.md`)
 
-| Date/heure | Qui | Partie | Outil utilisé | Demande faite | Ce qui a été retenu / modifié |
-|------------|-----|--------|---------------|---------------|-------------------------------|
+| Date/heure | Qui | Partie | Outil | Demande faite | Retenu / modifié |
+|------------|-----|--------|-------|---------------|------------------|
 | | | | | | |
 
 ---
 
-## 7. Risques et parades
+## 8. Risques et parades (spécifiques à la reprise du projet)
 
 | Risque | Parade |
 |--------|--------|
-| Un étudiant attend l'autre | B travaille sur des parties indépendantes du modèle (3, 6, tests, présentateurs) pendant que A écrit le modèle |
+| Le refactor du modèle casse les pages web existantes | Vérifier les pages après chaque modification, tag `v0` pour comparer |
+| Le modèle existant mélange HTML et données | Le nettoyer en partie 1 : le modèle ne doit renvoyer que des données brutes |
+| Noms de champs de l'ancienne base différents de l'exemple du TP | Adapter le TP à votre schéma (`date_cmd`, `montant`...) et le noter dans `API.md` |
+| Un étudiant attend l'autre | B travaille sur les parties indépendantes du modèle (3, 6, tests, présentateurs) |
 | La v1 est modifiée par erreur pendant la v2 | Références v1 enregistrées au point n° 2 ; tout changement de format passe par le **présentateur**, jamais par le modèle |
-| Conflits Git sur `routes.php` | Un seul propriétaire à la fois, commits courts et fréquents |
-| Retard sur la v2 | Priorité : changements 1, 2, 3 puis 6 du cahier ; pagination et filtre ensuite |
-| Documentation bâclée | Rédaction répartie dès 2 h 50 ; relecture croisée : « un tiers extérieur peut-il utiliser l'API avec `API.md` seul ? » |
+| Conflits Git sur `routes.php` | Un seul propriétaire à la fois, commits courts |
+| Retard sur la v2 | Priorité aux changements 1, 2, 3 et 6 du cahier ; pagination et filtre ensuite |
 
 ---
 
-## 8. Récapitulatif de la charge
+## 9. Récapitulatif de la charge
 
 | | Étudiant A | Étudiant B |
 |---|-----------|-----------|
-| Parties principales | 1, 2, 4, 5, 7 (modèle + contrôleur v2) | 3, 6, 7 (présentateurs, routes, erreurs v2), 8, 9 |
-| Livrables | `CommandeModel`, contrôleurs v1/v2, `tests/v2.sh` (revue) | `Reponse`, présentateurs, middleware, `tests/v1.sh`, `tests/v2.sh`, `API.md` |
-| Revue de code | Parties 3, 8 | Parties 1, 2, 4, 5 |
+| Parties | 1 (modèle), 2, 4, 5, 7 (modèle + contrôleur v2) | 1 (routes web), 3, 6, 7 (présentateurs, routes, erreurs), 8, 9 |
+| Livrables | `CommandeModel`, contrôleurs v1/v2 | `Reponse`, présentateurs, middleware, `tests/v1.sh`, `tests/v2.sh`, `API.md` |
+| Revue de code | Parties 3 et 8 | Parties 1, 2, 4 et 5 |

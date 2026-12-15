@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
-use app\repository\CommandeRepository;
+use app\model\CommandeModel;
 use flight\Engine;
 use InvalidArgumentException;
 
 class CommandeController
 {
     private Engine $app;
-    private CommandeRepository $commandeRepository;
+    private CommandeModel $commandeModel;
 
     public function __construct(Engine $app)
     {
@@ -19,7 +19,7 @@ class CommandeController
 
         $pdo = require __DIR__ . '/../connexion/db.php';
 
-        $this->commandeRepository = new CommandeRepository($pdo);
+        $this->commandeModel = new CommandeModel($pdo);
     }
 
   public function index(): void
@@ -36,7 +36,7 @@ class CommandeController
         $ordre = 'DESC';
     }
 
-    $commandes = $this->commandeRepository->getAll($tri, $ordre);
+    $commandes = $this->commandeModel->getAll($tri, $ordre);
 
     $this->app->render('commandes/index', [
         'commandes' => $commandes,
@@ -46,7 +46,7 @@ class CommandeController
 }
 
 public function show(int $id):void{
-    $commande = $this->commandeRepository->getById($id);
+    $commande = $this->commandeModel->getById($id);
         if(empty($commande)){
             $this->app->response()->status(404);
             $this->app->render('404');
@@ -56,13 +56,13 @@ public function show(int $id):void{
 
     $this->app->render('commandes/show', [
         'commande' => $commande,
-        'plats' => $this->commandeRepository->getPlatsForCreation(),
+        'plats' => $this->commandeModel->getPlatsForCreation(),
     ]);
 
 }
 public function enAttente(): void
 {
-    $commandes = $this->commandeRepository->getCommandeEnAttente();
+    $commandes = $this->commandeModel->getCommandeEnAttente();
 
     $this->app->render('commandes/en_attente', [
         'commandes' => $commandes

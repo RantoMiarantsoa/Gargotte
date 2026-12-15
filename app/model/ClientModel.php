@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace app\repository;
+namespace app\model;
 
 use PDO;
 
-class ClientRepository
+class ClientModel
 {
 	
     private \PDO $connection;

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
-use app\repository\DashboardRepository;
+use app\model\DasboardModel;
 use flight\Engine;
 
 class DashboardController
 {
     private Engine $app;
-    private DashboardRepository $dashboard;
+    private DasboardModel $dashboard;
 
 
     public function __construct(Engine $app)
@@ -19,7 +19,7 @@ class DashboardController
 
         $pdo = require __DIR__ . '/../connexion/db.php';
 
-        $this->dashboard = new DashboardRepository($pdo);
+        $this->dashboard = new DasboardModel($pdo);
     }
 
 public function index(): void

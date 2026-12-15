@@ -3,13 +3,13 @@
 
 namespace app\controllers;
 
-use app\repository\UtilisateurRepository;
+use app\model\UtilisateurModel;
 use flight\Engine;
 
 class UserController
 {
     private Engine $app;
-    private UtilisateurRepository $utilisateurs;
+    private UtilisateurModel $utilisateurs;
 
     public function __construct(Engine $app)
     {
@@ -17,7 +17,7 @@ class UserController
 
         $pdo = require __DIR__ . '/../connexion/db.php';
 
-        $this->utilisateurs = new UtilisateurRepository($pdo);
+        $this->utilisateurs = new UtilisateurModel($pdo);
     }
 
     
