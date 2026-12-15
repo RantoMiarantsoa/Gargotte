@@ -1,0 +1,283 @@
+
+/* ================================
+   PAGE DETAIL COMMANDE
+================================ */
+
+.detail-commande {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #292524;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.detail-header h2 {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.detail-card {
+    background: #ffffff;
+    border: 1px solid #eee9e7;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.detail-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0ecea;
+}
+
+.detail-informations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.detail-info {
+    background: #faf8f7;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.detail-info strong {
+    display: block;
+    font-size: 12px;
+    color: #78716c;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.detail-info span {
+    font-size: 15px;
+    font-weight: 600;
+    color: #292524;
+}
+
+/* ================================
+   TABLEAU DES PLATS
+================================ */
+
+.detail-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.detail-table thead {
+    background: #f8f5f3;
+}
+
+.detail-table th {
+    padding: 15px;
+    text-align: left;
+    font-size: 12px;
+    color: #78716c;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.detail-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #f0ecea;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.detail-table tbody tr:hover {
+    background: #fcfaf9;
+}
+
+.detail-table tfoot th {
+    background: #faf8f7;
+    color: #292524;
+    font-size: 15px;
+    padding: 18px 15px;
+}
+
+.detail-table tfoot th:last-child {
+    color: #B81D2A;
+    font-size: 18px;
+}
+
+/* ================================
+   FORMULAIRES D'ACTION
+================================ */
+
+.action-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.action-form input,
+.add-plat-form input,
+.add-plat-form select {
+    height: 38px;
+    border: 1px solid #e7e1de;
+    border-radius: 7px;
+    padding: 0 10px;
+    font-size: 13px;
+    outline: none;
+    background: #ffffff;
+}
+
+.action-form input {
+    width: 75px;
+}
+
+.action-form input:focus,
+.add-plat-form input:focus,
+.add-plat-form select:focus {
+    border-color: #B81D2A;
+    box-shadow: 0 0 0 3px rgba(184, 29, 42, 0.08);
+}
+
+.detail-commande button {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-modifier {
+    background: #fcebed;
+    color: #B81D2A;
+}
+
+.btn-modifier:hover {
+    background: #B81D2A;
+    color: #ffffff;
+}
+
+.btn-supprimer {
+    background: #fff1f0;
+    color: #c0392b;
+}
+
+.btn-supprimer:hover {
+    background: #c0392b;
+    color: #ffffff;
+}
+
+/* ================================
+   AJOUTER UN PLAT
+================================ */
+
+.add-plat-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #57534e;
+}
+
+.add-plat-form input,
+.add-plat-form select {
+    width: 100%;
+    height: 43px;
+}
+
+.btn-ajouter {
+    background: #B81D2A;
+    color: #ffffff;
+    height: 43px;
+    padding: 0 20px !important;
+}
+
+.btn-ajouter:hover {
+    background: #951723;
+}
+
+/* ================================
+   RETOUR
+================================ */
+
+.btn-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #57534e;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 16px;
+    border: 1px solid #e7e1de;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.btn-retour:hover {
+    background: #f5f1ef;
+    color: #B81D2A;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    .detail-commande {
+        padding: 18px;
+    }
+
+    .detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .detail-header h2 {
+        font-size: 23px;
+    }
+
+    .detail-informations {
+        grid-template-columns: 1fr;
+    }
+
+    .add-plat-form {
+        grid-template-columns: 1fr;
+    }
+
+    .add-plat-form button {
+        width: 100%;
+    }
+
+    .detail-card {
+        padding: 17px;
+    }
+}

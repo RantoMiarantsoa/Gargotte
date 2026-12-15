@@ -55,7 +55,7 @@ $estGestionnaire = !$estClient && in_array(
 
                 <?php if (!$estGestionnaire): ?>
 
-                    <a class="nav-link" href="/">
+                    <a class="nav-link" href="/dashboard">
                         <i class="bi bi-speedometer2" aria-hidden="true"></i>
                         <span>Tableau de bord</span>
                     </a>

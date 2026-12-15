@@ -5,6 +5,7 @@ use app\controllers\UserController;
 use app\controllers\PlatController;
 use app\controllers\ClientsController;
 use app\controllers\CommandeController;
+use app\controllers\DashboardController;
 
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthenticatedMiddleware;
@@ -45,12 +46,7 @@ $router->group('', function(Router $router) {
 
 
         // CLIENTS
-        $router->get('/clients', [ClientsController::class, 'index']);
-        $router->get('/clients/@id:[0-9]+', [ClientsController::class, 'show']);
-        $router->get('/clients/creer', [ClientsController::class, 'create']);
-        $router->post('/clients', [ClientsController::class, 'store']);
-        $router->get('/clients/@id:[0-9]+/modifier', [ClientsController::class, 'edit']);
-        $router->post('/clients/@id:[0-9]+/modifier', [ClientsController::class, 'update']);
+    
 
         // COMMANDES
         $router->get('/commandes', [CommandeController::class, 'index']);
@@ -77,10 +73,16 @@ $router->group('', function(Router $router) {
         // ==================================
 
         $router->group('', function(Router $router) {
-
+    $router->get('/clients', [ClientsController::class, 'index']);
+        $router->get('/clients/@id:[0-9]+', [ClientsController::class, 'show']);
+        $router->get('/clients/creer', [ClientsController::class, 'create']);
+        $router->post('/clients', [ClientsController::class, 'store']);
+        $router->get('/clients/@id:[0-9]+/modifier', [ClientsController::class, 'edit']);
+        $router->post('/clients/@id:[0-9]+/modifier', [ClientsController::class, 'update']);
             $router->post('/clients/@id:[0-9]+/supprimer', [ClientsController::class, 'delete']);
 
             $router->post('/commandes/@id:[0-9]+/annuler', [CommandeController::class, 'annuler']);
+            $router->get('/dashboard',[DashboardController::class,'index']);
 
         }, [ManagerOrAdminMiddleware::class]);
 
