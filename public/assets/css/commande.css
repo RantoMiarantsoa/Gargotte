@@ -1,0 +1,302 @@
+
+/* =================================
+   CREER UNE COMMANDE - GARGOTTE
+================================= */
+
+.creer-commande {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #292524;
+}
+
+/* En-tête */
+
+.commande-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.commande-header h1 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+/* Retour */
+
+.btn-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid #e7e1de;
+    border-radius: 8px;
+    color: #57534e;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-retour:hover {
+    background: #f5f1ef;
+    color: #B81D2A;
+}
+
+/* Cartes */
+
+.commande-card {
+    background: #ffffff;
+    border: 1px solid #eee9e7;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.commande-card h2,
+.commande-card legend {
+    font-size: 18px;
+    font-weight: 700;
+    color: #292524;
+}
+
+.commande-card h2 {
+    margin: 0 0 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0ecea;
+}
+
+/* Formulaire */
+
+.commande-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.commande-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.commande-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #57534e;
+}
+
+.commande-group input,
+.commande-group select,
+.commande-group textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #e7e1de;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #292524;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.commande-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.commande-group input:focus,
+.commande-group select:focus,
+.commande-group textarea:focus {
+    border-color: #B81D2A;
+    box-shadow: 0 0 0 3px rgba(184, 29, 42, 0.08);
+}
+
+/* Fieldsets */
+
+.commande-fieldset {
+    min-width: 0;
+    border: 1px solid #eee9e7;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.commande-fieldset legend {
+    padding: 0 8px;
+}
+
+/* Mode de commande */
+
+.mode-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border: 1px solid #eee9e7;
+    border-radius: 8px;
+    background: #faf8f7;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.mode-option input {
+    accent-color: #B81D2A;
+}
+
+/* Liste des plats */
+
+.plats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.plat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #eee9e7;
+    border-radius: 10px;
+    background: #faf8f7;
+}
+
+.plat-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.plat-item-info label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #292524;
+}
+
+.plat-item-info span {
+    font-size: 13px;
+    color: #B81D2A;
+    font-weight: 600;
+}
+
+.plat-item input {
+    width: 85px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid #e7e1de;
+    border-radius: 7px;
+    outline: none;
+}
+
+.plat-item input:focus {
+    border-color: #B81D2A;
+    box-shadow: 0 0 0 3px rgba(184, 29, 42, 0.08);
+}
+
+/* Erreurs */
+
+.commande-errors {
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    background: #fff1f0;
+    border: 1px solid #f5c6c3;
+    border-radius: 10px;
+    color: #b42318;
+}
+
+.commande-errors p {
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.commande-errors ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+}
+
+/* Messages vides */
+
+.commande-empty {
+    padding: 20px;
+    background: #faf8f7;
+    border-radius: 10px;
+    color: #78716c;
+    font-size: 14px;
+}
+
+/* Bouton enregistrer */
+
+.btn-enregistrer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 8px;
+    background: #B81D2A;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-enregistrer:hover {
+    background: #951723;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .creer-commande {
+        padding: 18px;
+    }
+
+    .commande-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .commande-header h1 {
+        font-size: 23px;
+    }
+
+    .commande-card {
+        padding: 18px;
+    }
+
+    .plats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-enregistrer {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .plat-item {
+        align-items: flex-start;
+    }
+
+    .mode-options {
+        flex-direction: column;
+    }
+}
