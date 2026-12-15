@@ -75,7 +75,7 @@ public function getByUtilisateur(): void{
     }
 
     $id_utilisateur = (int) $_SESSION['utilisateur']['id'];
-    $commandes = $this->commandeRepository->getCommandeByUtilisateur($id_utilisateur);
+    $commandes = $this->commandeModel->getCommandeByUtilisateur($id_utilisateur);
      $this->app->render('commandes/utilisateur', [
         'commandes' => $commandes
     ]);
@@ -89,7 +89,7 @@ public function prendre(int $id_commande): void
 
     $id_utilisateur = (int) $_SESSION['utilisateur']['id'];
 
-    $id = $this->commandeRepository->prendreCommande(
+    $id = $this->commandeModel->prendreCommande(
         $id_commande,
         $id_utilisateur
     );
@@ -113,7 +113,7 @@ public function modifier(int $id_commande): void
 
     $id_utilisateur = (int) $_SESSION['utilisateur']['id'];
 
-    $commande = $this->commandeRepository->getCommandeById(
+    $commande = $this->commandeModel->getCommandeById(
         $id_commande,
         $id_utilisateur
     );
@@ -163,7 +163,7 @@ public function update(int $id_commande): void
     }
 
 
-    $commande = $this->commandeRepository->getCommandeById(
+    $commande = $this->commandeModel->getCommandeById(
         $id_commande,
         $id_utilisateur
     );
@@ -175,7 +175,7 @@ public function update(int $id_commande): void
     }
 
   
-    $resultat = $this->commandeRepository->modifierCommande(
+    $resultat = $this->commandeModel->modifierCommande(
         $id_commande,
         $id_utilisateur,
         $numero_table,
@@ -193,7 +193,7 @@ public function update(int $id_commande): void
     $lignes = $_POST['lignes'] ?? [];
 
     
-    $resultatDetails = $this->commandeRepository->modifierDetailsCommande(
+    $resultatDetails = $this->commandeModel->modifierDetailsCommande(
         $id_commande,
         $lignes
     );
@@ -222,7 +222,7 @@ public function annuler(int $id_commande): void
         return;
     }
 
-    $id = $this->commandeRepository->annulerCommande($id_commande);
+    $id = $this->commandeModel->annulerCommande($id_commande);
 
     if ($id !== null) {
         $_SESSION['success'] = "Commande annulée avec succès.";
@@ -322,7 +322,7 @@ public function store(): void
     }
 
     try {
-        $commandeId = $this->commandeRepository->createWithLines(
+        $commandeId = $this->commandeModel->createWithLines(
             (int) $clientId,
             $userId,
             $mode,
@@ -342,8 +342,8 @@ public function store(): void
 private function renderCreationForm(array $errors, array $old): void
 {
     $this->app->render('commandes/create', [
-        'clients' => $this->commandeRepository->getClientsForCreation(),
-        'plats' => $this->commandeRepository->getPlatsForCreation(),
+        'clients' => $this->commandeModel->getClientsForCreation(),
+        'plats' => $this->commandeModel->getPlatsForCreation(),
         'errors' => $errors,
         'old' => $old,
     ]);
@@ -366,7 +366,7 @@ public function addLine(int $id): void
     }
 
     try {
-        $this->commandeRepository->addLine($id, $platId, $quantity);
+        $this->commandeModel->addLine($id, $platId, $quantity);
     } catch (InvalidArgumentException $exception) {
         $this->app->halt(422, $exception->getMessage());
         return;
@@ -388,7 +388,7 @@ public function updateLine(int $id, int $lineId): void
         return;
     }
 
-    if (!$this->commandeRepository->updateLineQuantity($id, $lineId, $quantity)) {
+    if (!$this->commandeModel->updateLineQuantity($id, $lineId, $quantity)) {
         $this->app->halt(404, 'Ligne de commande introuvable.');
         return;
     }
@@ -400,7 +400,7 @@ public function deleteLine(int $id, int $lineId): void
 {
     $this->authorizeOrderModification($id);
 
-    if (!$this->commandeRepository->deleteLine($id, $lineId)) {
+    if (!$this->commandeModel->deleteLine($id, $lineId)) {
         $this->app->halt(404, 'Ligne de commande introuvable.');
         return;
     }
@@ -420,7 +420,7 @@ private function authorizeOrderModification(int $orderId): void
         return;
     }
 
-    if (!$this->commandeRepository->orderExists($orderId)) {
+    if (!$this->commandeModel->orderExists($orderId)) {
         $this->app->halt(404, 'Commande introuvable.');
         return;
     }
@@ -428,7 +428,7 @@ private function authorizeOrderModification(int $orderId): void
     $role = is_array($user) && isset($user['role']) && is_string($user['role'])
         ? $user['role']
         : '';
-    if (!$this->commandeRepository->canUserModifyOrder($orderId, $userId, $role)) {
+    if (!$this->commandeModel->canUserModifyOrder($orderId, $userId, $role)) {
         $this->app->halt(403, 'Vous ne pouvez pas modifier cette commande.');
     }
 }

@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 namespace app\middlewares;
 
-use app\repository\UtilisateurRepository;
+use app\model\UtilisateurModel;
 use flight\Engine;
 
 class AuthenticatedMiddleware
 {
 	private Engine $app;
-	private UtilisateurRepository $utilisateurs;
+	private UtilisateurModel $utilisateurs;
 
 	public function __construct(Engine $app)
 	{
 		$this->app = $app;
 		$pdo = require __DIR__ . '/../connexion/db.php';
-		$this->utilisateurs = new UtilisateurRepository($pdo);
+		$this->utilisateurs = new UtilisateurModel($pdo);
 	}
 
 	public function before(array $params): void

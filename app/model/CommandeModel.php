@@ -13,7 +13,18 @@ class CommandeModel{
 
 public function lister(): array
 {
-    $sql = 'SELECT * FROM commandes ORDER BY id';
+  $sql = "SELECT
+            co.id,
+            co.date_commande,
+            cl.id_client,
+            cl.nom AS nom_client,
+            cl.telephone,
+            co.statut,
+            co.id_utilisateur
+        FROM commandes AS co
+        JOIN clients AS cl ON co.id_client = cl.id_client
+        ORDER BY id
+    ";
 
     $requete = $this->connection->query($sql);
 
