@@ -11,6 +11,99 @@ class CommandeModel{
         $this->connection = $connection;
     }
 
+public function lister(): array
+{
+    $sql = 'SELECT * FROM commandes ORDER BY id';
+
+    $requete = $this->connection->query($sql);
+
+    return $requete->fetchAll(PDO::FETCH_ASSOC);
+}
+
+ public function trouver(int $id): ?array
+{
+    $sql = 'SELECT * FROM commandes WHERE id = :id';
+
+    $requete = $this->connection->prepare($sql);
+    $requete->execute([
+        'id' => $id
+    ]);
+
+    $commande = $requete->fetch(PDO::FETCH_ASSOC);
+
+    return $commande ?: null;
+}
+
+public function creer(array $data): int
+{
+    $sql = 'INSERT INTO commandes (
+                numero_table,
+                id_client,
+                id_utilisateur,
+                mode,
+                statut,
+                note
+            ) VALUES (
+                :numero_table,
+                :id_client,
+                :id_utilisateur,
+                :mode,
+                :statut,
+                :note
+            )';
+
+    $requete = $this->connection->prepare($sql);
+
+    $requete->execute([
+        'numero_table' => $data['numero_table'] ?? null,
+        'id_client' => $data['id_client'],
+        'id_utilisateur' => $data['id_utilisateur'] ?? null,
+        'mode' => $data['mode'] ?? 'sur_place',
+        'statut' => $data['statut'] ?? 'en_attente',
+        'note' => $data['note'] ?? null
+    ]);
+
+    return (int) $this->connection->lastInsertId();
+}
+public function modifier(int $id, array $data): bool
+{
+    $sql = 'UPDATE commandes SET
+                numero_table = :numero_table,
+                id_client = :id_client,
+                id_utilisateur = :id_utilisateur,
+                mode = :mode,
+                statut = :statut,
+                note = :note
+            WHERE id = :id';
+
+    $requete = $this->connection->prepare($sql);
+
+    $requete->execute([
+        'numero_table' => $data['numero_table'] ?? null,
+        'id_client' => $data['id_client'],
+        'id_utilisateur' => $data['id_utilisateur'] ?? null,
+        'mode' => $data['mode'],
+        'statut' => $data['statut'],
+        'note' => $data['note'] ?? null,
+        'id' => $id
+    ]);
+
+    return $requete->rowCount() > 0;
+}
+
+   public function supprimer(int $id): bool
+{
+    $sql = 'DELETE FROM commandes WHERE id = :id';
+
+    $requete = $this->connection->prepare($sql);
+
+    $requete->execute([
+        'id' => $id
+    ]);
+
+    return $requete->rowCount() > 0;
+}
+
   public function getAll(
     string $tri = 'date_commande',
     string $ordre = 'DESC'
