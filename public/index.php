@@ -1,4 +1,21 @@
 <?php
+if (PHP_SAPI === 'cli-server' && isset($_SERVER['REQUEST_URI'])) {
+	$requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+	$publicRoot = realpath(__DIR__);
+	$requestedFile = is_string($requestPath)
+		? realpath(__DIR__ . DIRECTORY_SEPARATOR . ltrim(rawurldecode($requestPath), '/\\'))
+		: false;
+
+	if (
+		$publicRoot !== false
+		&& $requestedFile !== false
+		&& strpos($requestedFile, $publicRoot . DIRECTORY_SEPARATOR) === 0
+		&& is_file($requestedFile)
+	) {
+		return false;
+	}
+}
+
 session_start();
 /*
  * FlightPHP Framework
