@@ -13,7 +13,7 @@
 
 | Partie | Intitulé | Statut | Temps passé (min) | Commit (hash court) |
 |--------|----------|--------|-------------------|---------------------|
-| 0 | Préparation | À faire | | |
+| 0 | Préparation | Terminé | 1h| |
 | 1 | Isoler le modèle | À faire | | |
 | 2 | Première route API v1 | À faire | | |
 | 3 | Codes HTTP et erreurs JSON | À faire | | |
@@ -34,19 +34,102 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 ### Partie 2 — `GET /api/v1/commandes`
 
 ```
-(commande + réponse)
+curl -i http://localhost:8000/api/v1/commandes
+HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 09:30:44 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=18952a46466f9531148d49f62a460822; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=be04d1845c; expires=Wed, 15 Dec 2027 15:30:44 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+
+{"id":4,"date_commande":"2026-12-13 18:22:04","id_client":4,"nom_client":"Andry Solo","telephone":"0349876543","statut":"payee","id_utilisateur":null}
 ```
 
 ### Partie 3 — 404 JSON
 
 ```
-(commande + réponse)
+curl -i http://localhost:8000/api/v1/commandes/99999 
+miarantsoa@miarantsoa-Latitude-5501:~/S5/Gargotte/app/api$ curl -i http://localhost:8000/api/v1/commandes/99999 
+HTTP/1.1 404 Not Found
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 10:32:31 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=602dd26565a25b143b40c92a8df4e982; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=441383284c; expires=Wed, 15 Dec 2027 16:32:31 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+{"erreur":"Commande introuvable"}
 ```
 
 ### Partie 4 — POST / PUT / DELETE
 
 ```
-(commandes + codes de statut obtenus)
+curl -i -X POST http://localhost:8000/api/v1/commandes \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id_client": 1,
+    "numero_table": 5,
+    "mode": "sur_place",
+    "statut": "en_attente"
+  }'
+HTTP/1.1 201 Created
+Host: localhost:8000
+Date: Thu, 17 Dec 2026 17:39:32 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=fe32b2afd25911176f8aedb176ca95af; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=9108761d5e; expires=Fri, 17 Dec 2027 23:39:32 GMT; Max-Age=31557600; path=/; HttpOnly
+Location: /api/v1/commandes/5
+Content-Type: application/json
+
+
+{"id":5}
+
+  curl -i -X PUT http://localhost:8000/api/v1/commandes/1 \
+  -H "Content-Type: application/json" \
+  -d '{"id_client":1,"numero_table":5,"mode":"sur_place","statut":"payee","date_commande":"2026-12-15","note":"Commande réglée"}'
+  HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Thu, 17 Dec 2026 17:42:21 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=96247e2dd83cb36402f2532b0d2cb942; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=2f2da5ae51; expires=Fri, 17 Dec 2027 23:42:21 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+
+{"message":"Commande modifi\u00e9e"}
+
+curl -i -X DELETE http://localhost:8000/api/v1/commandes/1
+
+HTTP/1.1 204 No Content
+Host: localhost:8000
+Date: Thu, 17 Dec 2026 17:42:53 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=4866b6f77edac7dbbcee008772f0460e; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=437d9e0934; expires=Fri, 17 Dec 2027 23:42:53 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-type: text/html; charset=UTF-8
+  
 ```
 
 ### Partie 5 — Validation (400)

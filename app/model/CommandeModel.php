@@ -23,7 +23,8 @@ public function lister(): array
             co.id_utilisateur
         FROM commandes AS co
         JOIN clients AS cl ON co.id_client = cl.id_client
-        ORDER BY id
+        WHERE co.supprime_le IS NULL
+        ORDER BY co.id DESC
     ";
 
     $requete = $this->connection->query($sql);

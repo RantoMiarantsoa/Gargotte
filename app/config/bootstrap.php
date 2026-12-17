@@ -50,7 +50,7 @@ $router = $app->router();
  * that will handle the request.
  */
 require('routes.php');
-
+require_once __DIR__ . '/../api/route.php';
 // At this point, your app should have all the instructions it needs and it'll
 // "start" processing everything. This is where the magic happens.
 $app->start();
