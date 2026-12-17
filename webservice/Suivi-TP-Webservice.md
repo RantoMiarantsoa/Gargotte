@@ -135,7 +135,46 @@ Content-type: text/html; charset=UTF-8
 ### Partie 5 — Validation (400)
 
 ```
-(commande + réponse)
+ curl -i -X POST http://localhost:8000/api/v1/commandes \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id_client": 1,
+    "numero_table": 5,
+    "mode": "sur_place",
+    "statut": "en_attente"
+  }'
+HTTP/1.1 400 Bad Request
+Host: localhost:8000
+Date: Thu, 17 Dec 2026 17:48:53 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=f9a26137823ee8f16dff260ab28f5650; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=bfe9483861; expires=Fri, 17 Dec 2027 23:48:53 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+
+"erreurs":{"client":"obligatoire","montant":"entier positif attendu","date_cmd":"date au format AAAA-MM-JJ attendue"}
+
+miarantsoa@miarantsoa-Latitude-5501:~/S5/Gargotte$   curl -i -X PUT http://localhost:8000/api/v1/commandes/1 \
+  -H "Content-Type: application/json" \
+  -d '{"id_client":1,"numero_table":5,"mode":"sur_place","statut":"payee","date_commande":"2026-12-15","note":"Commande réglée"}'
+HTTP/1.1 400 Bad Request
+Host: localhost:8000
+Date: Thu, 17 Dec 2026 17:50:48 GMT
+Connection: close
+X-Powered-By: PHP/8.5.4
+Set-Cookie: PHPSESSID=5351d835b9eba4aceae17f0a35b5d70d; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: tracy-session=e132af31a0; expires=Fri, 17 Dec 2027 23:50:48 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+
+"erreurs":{"client":"obligatoire","montant":"entier positif attendu","date_cmd":"date au format AAAA-MM-JJ attendue"}
 ```
 
 ### Partie 7 — Liste v2 avec pagination et filtre

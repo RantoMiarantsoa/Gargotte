@@ -10,7 +10,58 @@ class CommandeModel{
     {
         $this->connection = $connection;
     }
+public static function valider(array $data): array
+{
+    $erreurs = [];
 
+    // Vérification du client
+    if (empty($data['client'])) {
+        $erreurs['client'] = 'obligatoire';
+    }
+
+    // Vérification du montant
+    if (
+        !isset($data['montant']) ||
+        !is_numeric($data['montant']) ||
+        (int) $data['montant'] != $data['montant'] ||
+        $data['montant'] < 0
+    ) {
+        $erreurs['montant'] = 'entier positif attendu';
+    }
+
+    // Vérification du statut
+    $statutsAutorises = [
+        'en_attente',
+        'en_preparation',
+        'prete',
+        'servie',
+        'payee',
+        'annulee'
+    ];
+
+    if (
+        !isset($data['statut']) ||
+        !in_array($data['statut'], $statutsAutorises, true)
+    ) {
+        $erreurs['statut'] = 'statut invalide';
+    }
+
+    
+    if (
+        empty($data['date_cmd']) ||
+        !preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['date_cmd'])
+    ) {
+        $erreurs['date_cmd'] = 'date au format AAAA-MM-JJ attendue';
+    } else {
+        $date = DateTime::createFromFormat('!Y-m-d', $data['date_cmd']);
+
+        if (!$date || $date->format('Y-m-d') !== $data['date_cmd']) {
+            $erreurs['date_cmd'] = 'date invalide';
+        }
+    }
+
+    return $erreurs;
+}
 public function lister(): array
 {
   $sql = "SELECT

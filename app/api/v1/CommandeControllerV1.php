@@ -43,7 +43,12 @@ class CommandeControllerV1
             Reponse::erreur('Corps JSON invalide', 400);
             return;
         }
+$erreurs = CommandeModel::valider($data);
 
+if (!empty($erreurs)) {
+    Reponse::erreurValidation($erreurs);
+    return;
+}
      
         $id = $this->commandeModel->creer($data);
 
@@ -61,7 +66,12 @@ class CommandeControllerV1
             Reponse::erreur('Corps JSON invalide', 400);
             return;
         }
+$erreurs = CommandeModel::valider($data);
 
+if (!empty($erreurs)) {
+    Reponse::erreurValidation($erreurs);
+    return;
+}
         $commande = $this->commandeModel->trouver($id);
 
         if ($commande === null) {

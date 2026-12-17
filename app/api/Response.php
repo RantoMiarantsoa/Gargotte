@@ -10,4 +10,10 @@ class Reponse
     {
         Flight::json(['erreur' => $message], $code);
     }
+    public static function erreurValidation(array $erreurs): void
+{
+    Flight::json([
+        'erreurs' => $erreurs
+    ], 400);
+}
 }
